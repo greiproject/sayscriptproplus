@@ -878,7 +878,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
 <div id="app">
 <aside id="side">
   <h1>SayScript <em>Pro+</em></h1>
-  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.3</div>
+  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.4</div>
   <div id="licLine" style="display:none;padding:0 8px 8px;font-size:.72rem"><span id="licText"></span> <a href="#" id="licBtn" style="color:var(--accent)">Enter license key</a></div>
   <nav class="tabs" role="tablist" aria-label="Tools" aria-orientation="vertical">
     <button role="tab" data-tab="stt" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Transcribe</button>
@@ -1343,7 +1343,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
   <dialog id="aboutBox" class="aboutDialog">
     <div class="aboutHead">
       <div class="aboutBrand">SayScript <span>Pro+</span></div>
-      <div class="aboutVersion">Build version 2.12.3</div>
+      <div class="aboutVersion">Build version 2.12.4</div>
     </div>
     <div class="aboutBody">
       <p class="aboutIntro">An all-in-one creative workspace for transcription, voice generation, video editing and graphic design.</p>
@@ -1460,9 +1460,10 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
         </select>
       </label>
       <div id="onlineBox" class="stack" hidden>
-        <label><span id="onlineKeyLabel">API key</span>
-          <input id="onlineKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key here">
+        <label><span id="onlineKeyLabel">Key</span>
+          <input id="onlineKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key here">
         </label>
+        <button type="button" id="onlineKeyChange" hidden>Change key</button>
         <p id="onlineHelp" style="font-size:.8rem;margin:0"></p>
       </div>
       <label>Spoken language<select id="language"></select></label>
@@ -1969,17 +1970,36 @@ function syncOnline() {
   if (!on) return;
   const prov = m.split(':')[1], info = ONLINE_INFO[prov];
   $('onlineBox').hidden = !!builtinKeyInfo[prov];   // a built-in key is set up, so there is nothing to type
-  $('onlineKeyLabel').textContent = info.name + ' API key';
+  $('onlineKeyLabel').textContent = 'Key';
   $('onlineHelp').textContent = info.help + ' The key is kept on this computer only.';
   try { $('onlineKey').value = localStorage.getItem('sayscript-key-' + prov) || ''; } catch { $('onlineKey').value = ''; }
   const built = builtinKeyInfo[prov];
-  $('onlineKeyLabel').textContent = info.name + (built ? ' API key (optional: a built-in key is already set up)' : ' API key');
-  $('onlineKey').placeholder = built ? 'Leave empty to use the built-in key' : 'Paste your API key here';
+  $('onlineKeyLabel').textContent = built ? 'Key (optional: a built-in key is already set up)' : 'Key';
+  $('onlineKey').placeholder = built ? 'Leave empty to use the built-in key' : 'Paste your key here';
+  lockKeyIfSaved();
   if (built) $('onlineHelp').textContent = 'The built-in ' + info.name + ' key will be used. Paste your own key here only if you want to use that instead. ' + 'Your audio is sent to ' + info.name + ' to be transcribed.';
 }
 let builtinKeyInfo = {};
 fetch('api/online-keys').then(r => r.json()).then(j => { builtinKeyInfo = j || {}; syncOnline(); }).catch(() => {});
 $('onlineKey').oninput = () => { try { localStorage.setItem('sayscript-key-' + $('model').value.split(':')[1], $('onlineKey').value.trim()); } catch {} };
+// A saved key is shown greyed out and cannot be edited. "Change key" unlocks the box so a new key can be pasted.
+let keyBackup = '';
+function lockKeyIfSaved() {
+  const has = !!$('onlineKey').value.trim();
+  $('onlineKey').disabled = has; $('onlineKey').style.opacity = has ? '.55' : ''; $('onlineKey').style.cursor = has ? 'not-allowed' : '';
+  $('onlineKeyChange').hidden = !has;
+}
+$('onlineKeyChange').onclick = () => {
+  keyBackup = $('onlineKey').value;
+  $('onlineKey').disabled = false; $('onlineKey').style.opacity = ''; $('onlineKey').style.cursor = '';
+  $('onlineKey').value = ''; $('onlineKeyChange').hidden = true; $('onlineKey').focus();
+};
+$('onlineKey').addEventListener('change', () => {   // Enter or click away: keep the new key and lock again; if left empty, keep the old key
+  if (!$('onlineKey').value.trim() && keyBackup) { $('onlineKey').value = keyBackup; $('onlineKey').oninput(); }
+  keyBackup = ''; lockKeyIfSaved();
+});
+$('onlineKey').addEventListener('keydown', e => { if (e.key === 'Enter') $('onlineKey').blur(); });
+$('onlineKey').addEventListener('blur', () => { if (!$('onlineKey').disabled && !$('onlineKey').value.trim() && keyBackup) { $('onlineKey').value = keyBackup; $('onlineKey').oninput(); keyBackup = ''; lockKeyIfSaved(); } else if ($('onlineKey').value.trim()) { keyBackup = ''; lockKeyIfSaved(); } });
 
 function wavBlob(samples) {   // 16 kHz mono Float32 -> 16-bit WAV
   const n = samples.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
@@ -2002,7 +2022,7 @@ function onlineCut(a, start) {   // pieces of up to 10 minutes (about 19 MB as W
 async function runOnline(audio, id, { model, language, task }) {
   const [, prov, name] = model.split(':'), info = ONLINE_INFO[prov], key = $('onlineKey').value.trim();
   if (!await inApp) throw new Error('Online transcription works in the SayScript desktop app.');
-  if (!key && !builtinKeyInfo[prov]) throw new Error('Paste your ' + info.name + ' API key in the box under Accuracy first.');
+  if (!key && !builtinKeyInfo[prov]) throw new Error('Paste your key in the Key box under Accuracy first.');
   const useModel = task === 'translate' && prov === 'groq' ? 'whisper-large-v3' : name;   // the turbo model cannot translate
   let count = 0;
   for (let start = 0; start < audio.length;) {

@@ -1,0 +1,4 @@
+SayScript Pro+ v2.12.4
+
+- The Groq API key box is now just "Key". Once a key is saved it is greyed out and cannot be edited; use the "Change key" button below the box to enter a new one.
+- Includes everything from v2.12.3.

@@ -1,7 +1,7 @@
 {
   "name": "sayscript-pro-plus",
   "productName": "SayScript Pro+",
-  "version": "2.12.3",
+  "version": "2.12.4",
   "description": "SayScript Pro+ - transcription, text-to-speech, video editing and Photo Studio.",
   "author": "Grei Project",
   "main": "main.js",
