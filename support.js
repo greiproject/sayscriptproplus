@@ -29,14 +29,23 @@ async function send(d, url, doFetch) {
     const res = await f(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctl.signal, redirect: 'follow' });
     clearTimeout(t);
     const text = await res.text();
-    if (!res.ok || !/"ok"\s*:\s*true/.test(text)) return { ok: false, reason: 'failed' };
-    lastSent = Date.now();
-    return { ok: true };
-  } catch { return { ok: false, reason: 'failed' }; }
+    if (res.ok && /"ok"\s*:\s*true/.test(text)) { lastSent = Date.now(); return { ok: true }; }
+    return { ok: false, reason: 'failed', detail: explain(res.status, text) };
+  } catch (e) { return { ok: false, reason: 'failed', detail: 'no connection to the form service (' + String((e && (e.cause && e.cause.code || e.name)) || 'error').slice(0, 40) + ')' }; }
+}
+
+// A short, plain reason shown on the form when direct sending fails (helps to find a wrong Google Apps Script setup).
+function explain(status, text) {
+  const t = String(text || '');
+  if (/"ok"\s*:\s*false/.test(t)) { const m = t.match(/"error"\s*:\s*"([^"]{0,100})/); return 'the form service refused it' + (m ? ': ' + m[1] : ''); }
+  if (/Script function not found/i.test(t)) return 'the Google script has no doPost: deploy a new version of it';
+  if (/accounts\.google\.com|ServiceLogin|Sign in/i.test(t)) return 'the Google script is not set to "Anyone" access';
+  if (/<html|<!doctype/i.test(t)) return 'the Google script answered with a web page (HTTP ' + status + '): check it is deployed as a Web app for Anyone';
+  return 'unexpected answer from the form service (HTTP ' + status + ')';
 }
 
 function register() {
   ipcMain.handle('support:send', (_e, d) => send(d || {}, endpoint()));
   ipcMain.handle('support:configured', () => !!endpoint());
 }
-module.exports = { register, send };
+module.exports = { register, send, explain };

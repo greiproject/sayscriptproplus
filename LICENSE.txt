@@ -1,6 +1,6 @@
 SAYSCRIPT PRO+
 END USER LICENSE AGREEMENT AND LEGAL NOTICE
-Build version 2.12.9 (licence text 2.0)
+Build version 2.12.10 (licence text 2.0)
 
 Copyright (c) 2026 Grei Project (founded by James R.). All rights reserved.
 

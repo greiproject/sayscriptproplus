@@ -1,0 +1,4 @@
+SayScript Pro+ v2.12.10
+
+- "Request a key" / "Ask the developer": when direct sending fails, the form now says why (for example: the Google script has no doPost, is not set to "Anyone", or there is no internet) and shows the developer's email address in case no email app opens.
+- Includes everything from v2.12.9.
