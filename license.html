@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SayScript Pro+ - License</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;padding:22px 26px;background:#1b1d20;color:#e8e9ec;font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+  h1{margin:0 0 2px;font-size:1.35rem} h1 em{font-style:normal;color:#ffd84a}
+  .state{margin:14px 0 4px;padding:11px 14px;border-radius:10px;background:#272a2f;border:1px solid #3a3e45;font-weight:600}
+  .state.expired{border-color:#c0504d;color:#ffb4b0} .state.licensed{border-color:#3f9b5f;color:#a7e6bd}
+  p{margin:8px 0;color:#c4c7cd;font-size:.86rem} label{display:block;margin:14px 0 5px;font-size:.78rem;color:#9aa0a8}
+  .row{display:flex;gap:8px} code,textarea{width:100%;box-sizing:border-box;background:#14161a;border:1px solid #3a3e45;border-radius:8px;color:#e8e9ec;padding:9px 11px;font:13px Consolas,monospace}
+  code{display:block} textarea{height:110px;resize:none}
+  button{font:inherit;font-size:.86rem;padding:8px 16px;border-radius:8px;border:1px solid #4a4f58;background:#2b2f35;color:#e8e9ec;cursor:pointer}
+  button.primary{background:linear-gradient(90deg,#ffd84a,#ff5fa2);color:#14161a;border:0;font-weight:700}
+  button:disabled{opacity:.5;cursor:default} .msg{min-height:20px;margin:8px 0;font-size:.84rem} .err{color:#ff9d98} .ok{color:#8fe3ac}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .contact{margin-top:16px;padding-top:10px;border-top:1px solid #33373d;font-size:.76rem;color:#9aa0a8}
+</style></head>
+<body>
+<h1>SayScript <em>Pro+</em></h1>
+<div id="state" class="state">Checking license...</div>
+<p id="lead"></p>
+<label>Your machine code (send it with your order if your key must be locked to this PC)</label>
+<div class="row"><code id="mid">...</code><button id="copy" type="button">Copy</button></div>
+<label for="key">License key</label>
+<textarea id="key" spellcheck="false" placeholder="Paste your license key here (it starts with SSP1.)"></textarea>
+<div id="msg" class="msg"></div>
+<div class="foot"><button id="close" type="button"></button><button id="go" class="primary" type="button">Activate</button></div>
+<div class="contact">Need a license key? Contact Grei Project: grei.project@gmail.com &nbsp;&bull;&nbsp; +63 945 415 2186</div>
+<script>
+const $ = id => document.getElementById(id), blocking = new URLSearchParams(location.search).get('blocking') === '1';
+$('close').textContent = blocking ? 'Exit SayScript' : 'Close';
+function show(st) {
+  const s = $('state'); s.className = 'state ' + st.mode; $('mid').textContent = st.machineId || '';
+  if (st.mode === 'licensed') { s.textContent = st.message + (st.expires ? ' (valid until ' + st.expires + ')' : ''); $('lead').textContent = 'Thank you. SayScript Pro+ is unlocked on this computer.'; $('go').textContent = 'Replace key'; }
+  else if (st.mode === 'trial') { s.textContent = st.message; $('lead').textContent = 'Everything works during the trial. Enter a license key any time to keep using SayScript Pro+ after it ends.'; }
+  else { s.textContent = st.message; $('lead').textContent = 'Enter a license key to keep using SayScript Pro+. Your projects and settings are safe and will be there after you activate.'; }
+  if (st.keyProblem) { $('msg').className = 'msg err'; $('msg').textContent = st.keyProblem; }
+}
+licenseBridge.status().then(show);
+$('copy').onclick = () => { navigator.clipboard.writeText($('mid').textContent).then(() => { $('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy', 1200); }).catch(() => {}); };
+$('go').onclick = async () => {
+  const k = $('key').value.trim(); if (!k) { $('msg').className = 'msg err'; $('msg').textContent = 'Paste your license key first.'; return; }
+  $('go').disabled = true; $('msg').className = 'msg'; $('msg').textContent = 'Checking...';
+  const r = await licenseBridge.activate(k); $('go').disabled = false;
+  if (!r.ok) { $('msg').className = 'msg err'; $('msg').textContent = r.error; return; }
+  show(r.status); $('msg').className = 'msg ok'; $('msg').textContent = 'Activated. Thank you!';
+  $('go').disabled = true; setTimeout(() => licenseBridge.close(), 1300);
+};
+$('close').onclick = () => licenseBridge.close();
+</script></body></html>

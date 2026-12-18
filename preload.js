@@ -25,5 +25,19 @@ contextBridge.exposeInMainWorld('localBridge', {
 contextBridge.exposeInMainWorld('updateBridge', {
   check: () => ipcRenderer.invoke('update:check'),
   state: () => ipcRenderer.invoke('update:state'),
-  onStatus: callback => ipcRenderer.on('update:status', (_e, st) => callback(st))
+  onStatus: callback => ipcRenderer.on('update:status', (_e, st) => callback(st)),
+  getAuto: () => ipcRenderer.invoke('update:get-auto'),
+  setAuto: value => ipcRenderer.invoke('update:set-auto', !!value),
+  restart: () => ipcRenderer.invoke('update:restart')
+});
+contextBridge.exposeInMainWorld('windowBridge', {
+  setTitleBar: (color, symbolColor) => ipcRenderer.send('win:titlebar', { color, symbolColor }),
+  close: () => ipcRenderer.send('win:close')
+});
+contextBridge.exposeInMainWorld('licenseBridge', {
+  status: () => ipcRenderer.invoke('license:status'),
+  activate: key => ipcRenderer.invoke('license:activate', key),
+  open: () => ipcRenderer.invoke('license:open'),
+  close: () => ipcRenderer.invoke('license:close'),
+  onChange: callback => ipcRenderer.on('license:changed', (_e, st) => callback(st))
 });
