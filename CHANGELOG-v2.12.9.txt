@@ -1,0 +1,5 @@
+SayScript Pro+ v2.12.9
+
+- Fixed the contact email. It is now grei.project2026@gmail.com in About, Help > Q&A, the licence page, the installer licence text and the "email app" fallback of the request form.
+- Includes everything from v2.12.8.
+- Added index.html (the download web page) to the project folder. It shows version 2.12.9 and the new contact email, and the version is now kept in step automatically by scripts/sync-version.js. It is not part of the installer; publish it with GitHub Pages.

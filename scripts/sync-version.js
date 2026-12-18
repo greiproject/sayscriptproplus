@@ -12,3 +12,5 @@ edit('LICENSE.txt', /^(?:Build version [^\r\n]*)/m, 'Build version ' + v + ' (li
 edit('README.txt', /Build version [\d.]+/, 'Build version ' + v);
 edit('SayScript.html', /(id="buildVer"[^>]*>)Build version [\d.]+/, '$1Build version ' + v);
 edit('SayScript.html', /(class="aboutVersion">)Build version [\d.]+/, '$1Build version ' + v);
+// The download web page (index.html, for GitHub Pages) shows the version too.
+edit('index.html', /(<span id="ver">)[\d.]+(<\/span>)/, '$1' + v + '$2');

@@ -69,7 +69,7 @@ async function licenceAccepted() {
     buttons: ['I agree', 'Exit'],
     message: 'SayScript Pro+ licence',
     detail: 'SayScript Pro+ is a product of Grei Project. You may install and use it under the terms in LICENSE.txt (also shown in the installer and in About). Copying, selling or redistributing it without written permission is not allowed.\n\n' +
-      'Questions or permissions: grei.project@gmail.com, +63 945 415 2186.\n\n' +
+      'Questions or permissions: grei.project2026@gmail.com, +63 945 415 2186.\n\n' +
       'By continuing you agree to the full terms.' });
   if (r.response !== 0) return false;
   try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify({ version: LICENSE_VERSION, accepted: new Date().toISOString() })); } catch {}

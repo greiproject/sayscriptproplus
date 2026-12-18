@@ -1,6 +1,6 @@
 SAYSCRIPT PRO+
 END USER LICENSE AGREEMENT AND LEGAL NOTICE
-Build version 2.12.7 (licence text 2.0)
+Build version 2.12.9 (licence text 2.0)
 
 Copyright (c) 2026 Grei Project (founded by James R.). All rights reserved.
 
@@ -55,7 +55,7 @@ This licence lasts until it is ended. It ends automatically if You breach this A
 For permission to use the Software outside this Agreement, to report suspected unauthorized copying, or for any question about these terms, please contact us:
   Grei Project
   Phone: +63 945 415 2186
-  Email: grei.project@gmail.com
+  Email: grei.project2026@gmail.com
 
 13. GENERAL
 This Agreement is the entire agreement about the Software. If any part is found unenforceable, the rest stays in force. A failure to enforce a right is not a waiver of it. This Agreement is governed by the laws of the Republic of the Philippines, and the courts of the Philippines have jurisdiction, unless the law requires otherwise.

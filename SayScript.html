@@ -850,6 +850,21 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
 #qaBox summary{cursor:pointer;font-weight:600;font-size:.88rem}
 #qaBox details p{margin:7px 0 2px;color:var(--muted);font-size:.82rem;line-height:1.5}
 #qaBox .qaActions{display:flex;gap:8px;justify-content:flex-end;padding:12px 22px 16px;border-top:1px solid var(--line)}
+#manualBox{width:min(780px,calc(100vw - 28px));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}
+#manualBox::backdrop{background:#0008}
+#manualBox .qaHead{padding:16px 22px 10px;border-bottom:1px solid var(--line);font-size:1.15rem;font-weight:750;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#manualBox .manTools{display:flex;gap:8px;align-items:center;margin-left:auto;font-weight:400}
+#manualBox .manTools input{min-width:170px}
+#manualBox .manBody{padding:6px 22px 12px;overflow-y:auto;max-height:calc(90vh - 150px)}
+#manualBox details{border-bottom:1px solid var(--line);padding:10px 0}
+#manualBox summary{cursor:pointer;font-weight:650;font-size:.92rem}
+#manualBox details>*:not(summary){font-size:.84rem;line-height:1.55;color:var(--muted)}
+#manualBox details p{margin:8px 0 3px}
+#manualBox details ul,#manualBox details ol{margin:6px 0 3px;padding-left:22px}
+#manualBox details li{margin:4px 0}
+#manualBox details b,#manualBox details i{color:var(--text)}
+#manualBox .manNone{padding:14px 0;color:var(--muted);font-size:.85rem}
+#manualBox .qaActions{display:flex;gap:8px;justify-content:flex-end;padding:12px 22px 16px;border-top:1px solid var(--line)}
 #reqBox{text-align:left;width:min(460px,calc(100vw - 28px));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}
 #reqBox::backdrop{background:#0008}
 #reqBox .qaHead{padding:16px 22px 12px;border-bottom:1px solid var(--line);font-size:1.1rem;font-weight:750}
@@ -895,14 +910,14 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
   </div></div>
   <div id="topExport" class="topExport" hidden role="status" aria-live="polite"><span id="topExpText"></span><progress id="topExpBar" max="1"></progress><button type="button" id="topExpStop" title="Stop saving the video">Cancel</button></div>
   <div class="topGroup" id="helpMenuGroup" hidden><button class="topMenuBtn" id="helpMenuBtn" aria-expanded="false">Help ▾</button><div class="topDrop" role="menu">
-    <button type="button" id="menuCheckUpdates">Check for Updates…</button><button type="button" id="menuRestartUpdate" hidden>Restart to install update</button><button type="button" id="menuAutoUpdate" role="menuitemcheckbox" aria-checked="true">✓ Check for updates automatically</button><div class="divider"></div><button type="button" id="menuQA">Q&amp;A</button><button type="button" id="menuWebsite">Website &amp; downloads</button><button type="button" id="menuLicense">License…</button><button type="button" id="menuAbout">About SayScript Pro+</button>
+    <button type="button" id="menuCheckUpdates">Check for Updates…</button><button type="button" id="menuRestartUpdate" hidden>Restart to install update</button><button type="button" id="menuAutoUpdate" role="menuitemcheckbox" aria-checked="true">✓ Check for updates automatically</button><div class="divider"></div><button type="button" id="menuManual">User manual&hellip; (F1)</button><button type="button" id="menuQA">Q&amp;A</button><button type="button" id="menuWebsite">Website &amp; downloads</button><button type="button" id="menuLicense">License…</button><button type="button" id="menuAbout">About SayScript Pro+</button>
   </div></div>
   <span class="menuSpacer"></span><span class="topHint">SayScript Pro+</span>
 </nav>
 <div id="app">
 <aside id="side">
   <h1>SayScript <em>Pro+</em></h1>
-  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.7</div>
+  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.9</div>
   <div id="licLine" style="display:none;padding:0 8px 8px;font-size:.72rem"><span id="licText"></span> <a href="#" id="licBtn" style="color:var(--accent)">Enter license key</a></div>
   <nav class="tabs" role="tablist" aria-label="Tools" aria-orientation="vertical">
     <button role="tab" data-tab="stt" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Transcribe</button>
@@ -1379,6 +1394,206 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
     </form>
   </dialog>
 
+  <dialog id="manualBox">
+    <div class="qaHead">User manual
+      <span class="manTools"><input id="manualSearch" type="search" placeholder="Search the manual" aria-label="Search the manual"><button type="button" id="manualOpenAll">Open all</button><button type="button" id="manualCloseAll">Close all</button></span>
+    </div>
+    <div class="manBody" id="manualBody">
+<details open><summary>1. Welcome: the basics</summary>
+<p>SayScript Pro+ has four tools. Pick one with the tabs on the left:</p>
+<ul>
+<li><b>Transcribe</b>: turns speech in audio or video into text.</li>
+<li><b>Text to speech</b>: reads your text aloud and saves it as an audio file.</li>
+<li><b>Video Editor</b>: a timeline editor with subtitles, pictures, text, music, effects and export.</li>
+<li><b>Photo Studio</b>: a design tool for posters, thumbnails, social posts and photo editing.</li>
+</ul>
+<p>The menu bar at the top has <b>File</b> (new, open and save projects, keyboard shortcuts), <b>Export video</b> (quality and save settings for the Video Editor) and <b>Help</b> (this manual, Q&amp;A, updates, license, About).</p>
+<ul>
+<li>Your audio, video and pictures are processed on your own computer. Audio leaves your computer only when you choose an <b>Online</b> accuracy option in Transcribe.</li>
+<li>Video Editor work is saved as a <b>.sayproj</b> project file. Photo Studio work is saved as a <b>.saydesign</b> file. Use <b>File &rarr; Save project</b> often.</li>
+<li>The thin lines between panels can be dragged to resize them. Double-click a line to reset it. Your sizes are remembered.</li>
+<li>Press <b>?</b> at any time to see every keyboard shortcut and mouse tip.</li>
+<li>SayScript is free to use for 15 days from its first start. After that, enter a license key (see section 13).</li>
+</ul>
+</details>
+
+<details><summary>2. Transcribe: speech to text</summary>
+<ol>
+<li>Open the <b>Transcribe</b> tab.</li>
+<li>Drop an audio or video file on the box, or click the box and choose a file. You can also use an online link (see section 3).</li>
+<li>Open <b>Options</b> and choose how accurate you want it (see below).</li>
+<li>Click <b>Transcribe</b>. A progress bar shows how far it is.</li>
+<li>When it finishes, the text appears in the results area. You can correct it by typing.</li>
+<li>Save it as <b>.txt</b> (plain text), <b>.srt</b> or <b>.vtt</b> (subtitle files with times).</li>
+</ol>
+<p><b>Options</b></p>
+<ul>
+<li><b>Accuracy</b>: <i>Fast (tiny)</i>, <i>Balanced (base)</i> and <i>Better (small, slower)</i> run on your computer, offline. <i>Best (large turbo)</i> needs a good graphics card. The two <i>Online: Groq Whisper</i> choices are the fastest and most accurate, but need internet and a key.</li>
+<li><b>Key</b>: the online options need a key. Click <b>Request a key</b>, fill in your name and email, and send. The developer replies to your email. Paste the key in the Key box. Once saved the box is locked; click <b>Change key</b> to replace it.</li>
+<li><b>Spoken language</b>: the language in the recording. <b>Output language</b>: choose English to translate into English.</li>
+<li><b>Processing</b> and <b>Graphics card</b>: leave on <i>Auto</i> and <i>Application decides</i> unless you have a reason to change them. A graphics card makes transcribing much faster.</li>
+</ul>
+<p>The first time you use an offline accuracy level, the model is downloaded once. After that it works without internet.</p>
+</details>
+
+<details><summary>3. Transcribe: online video links</summary>
+<p>You can use a link from YouTube, Facebook, TikTok, X, Vimeo and many other sites instead of a file.</p>
+<ul>
+<li>Paste the link in the link box.</li>
+<li><b>Get audio</b> fetches only the sound. <b>Get video</b> downloads the video itself (choose Best, 4K, Full HD, HD or SD), saves it to your Downloads folder and loads it.</li>
+<li>Tick <b>Start transcribing as soon as the online audio or video is ready</b> if you want it to continue by itself.</li>
+<li>If a link stops working, click <b>Update downloader</b> next to Get audio and try again.</li>
+</ul>
+<p>Only download videos you have the right to use.</p>
+</details>
+
+<details><summary>4. Transcribe: saving and backing up</summary>
+<ul>
+<li><b>Keep a copy on this computer</b>: the transcript is saved to a folder (by default Documents\SayScript Transcripts) when it finishes and again after every edit. It needs no internet. Use <b>Change folder&hellip;</b> to pick another place. A new transcript never overwrites an older file with the same name.</li>
+<li><b>Google Drive</b>: click <b>Sign in with Google</b>. Your normal browser opens Google's page. When a transcript finishes it is saved to a <i>SayScript Transcripts</i> folder in your Drive. Tick <b>Also save when I edit the text</b> to keep Drive up to date with your corrections. Choose <b>Save as</b> Google Doc, .txt, .srt or .vtt. Press <b>Save to Drive now</b> to upload when you are ready, and <b>Open in Drive</b> to view it.</li>
+<li>Only the text is uploaded, never your audio or video. SayScript can see only the files it created. <b>Sign out</b> removes the sign-in from this computer.</li>
+<li>If the internet is down, the Drive upload waits and is sent when the connection returns.</li>
+</ul>
+</details>
+
+<details><summary>5. Text to speech</summary>
+<ol>
+<li>Open the <b>Text to speech</b> tab.</li>
+<li>Type or paste your text, or drop a text or subtitle file (.txt, .srt, .vtt, .md, .html and more).</li>
+<li>Under <b>Voice and sound</b> choose the <b>Voice engine</b>, the <b>Voice</b> and, if you like, an <b>Emotion</b>.</li>
+<li>Set <b>Speed</b>, <b>Pitch</b>, <b>Volume</b> and <b>Pause</b> to taste.</li>
+<li>Click <b>Generate speech</b>, listen to the result, then save it with <b>Download</b>.</li>
+</ol>
+<ul>
+<li><b>Natural voices (English)</b> can be saved as an audio file. <b>This device's voices</b> can speak any language installed in Windows (for example Tagalog), but can only be played, not saved. Install the voice in Windows settings first, then pick it here.</li>
+<li><b>Emotion tags</b>: write {sad}, {excited} or {neutral} inside your text. Each tag changes the voice for the text after it. The effect is natural but modest.</li>
+<li>When saving, choose the <b>Audio format</b> (WAV, MP3, OGG, WebM or M4A), the <b>Quality</b> and the <b>Sample rate</b>.</li>
+</ul>
+</details>
+
+<details><summary>6. Video Editor: the workspace</summary>
+<p>The Video Editor has four main areas:</p>
+<ul>
+<li><b>Media</b> (top left): your pictures, graphics, audio and extra videos. Use <b>Import&hellip;</b>, or drop files on the box. <b>New folder</b> keeps things tidy. It also has transitions, ready-made icons and a <b>Photo Studio</b> button to bring in a design.</li>
+<li><b>Viewer</b> (middle): the live preview with play controls and the time.</li>
+<li><b>Inspector</b> (right): settings for whatever clip you select.</li>
+<li><b>Timeline</b> (bottom): tracks for video, pictures, text, subtitles and audio.</li>
+</ul>
+<p>To start, click <b>Choose&hellip;</b> or <b>Open file&hellip;</b> to open a video, or click <b>From Transcribe</b> to use the video and transcript from the Transcribe tab. You can also add pictures and audio first and open a video later.</p>
+<p>Under the viewer you can change the <b>Shape</b> of the preview (16:9, 9:16, 1:1, 4:5, 3:4, 4:3, 21:9) and choose whether the picture fits with black bars or fills the frame. Saving uses the same shape.</p>
+</details>
+
+<details><summary>7. Video Editor: working with clips</summary>
+<ul>
+<li><b>Add media</b>: drag a tile from Media onto the timeline (a dashed outline shows where it will land and it sticks to the playhead and other clips), double-click a tile to add it at the playhead, or drop it on the viewer. Videos go on the Video track, pictures on the Pictures track and audio on the Audio track.</li>
+<li><b>Several videos</b>: drop one after another to play them in order, or on a higher video track to lay it over the others.</li>
+<li><b>Move and trim</b>: drag a clip to move it. Drag its edges to make it longer or shorter. Drag a clip up or down to put it on another track.</li>
+<li><b>Split</b>: put the playhead where you want the cut and press <b>S</b>. Press <b>Delete</b> to remove the selected clip.</li>
+<li><b>Select several</b>: Ctrl+click or Shift+click, or Shift+drag a box on empty timeline space. Ctrl+A selects everything and Esc clears. You can then move, delete, split or mute them together.</li>
+<li><b>Copy and paste</b>: Ctrl+C, Ctrl+X, Ctrl+V, and Ctrl+D to duplicate. Alt+drag copies a clip.</li>
+<li><b>Sound</b>: <b>M</b> mutes a clip, <b>D</b> detaches its sound to the audio track. Audio clips have volume, fade in, fade out and effects such as bass boost, voice clarity, echo and noise reduction.</li>
+<li><b>Transitions</b>: select a video clip and drag a transition from Media onto it (left half = start, right half = end), or use the <i>Transition into / out of this clip</i> boxes in the Inspector. Click <b>Preview</b> to see it.</li>
+<li><b>Undo and redo</b>: Ctrl+Z and Ctrl+Y.</li>
+<li><b>Zoom</b>: + and &minus;, or Ctrl + mouse wheel. Press <b>\</b> to fit the whole timeline. <b>Q</b> turns snapping on and off.</li>
+</ul>
+</details>
+
+<details><summary>8. Video Editor: subtitles, text and pictures</summary>
+<p><b>Subtitles</b></p>
+<ul>
+<li>Subtitle lines are listed in the <b>Subtitles</b> panel. Edit the words and times there, or press <b>N</b> to add a new line at the playhead.</li>
+<li>Click the subtitle on the picture to select it, then drag it anywhere on the screen. <b>Reset subtitle position</b> puts it back at the bottom. Hold <b>Alt</b> to turn off snapping to the centre lines.</li>
+<li>Double-click the subtitle (or press Enter) to type straight on the picture. Select words to paint them a colour, mark them as important with the star, or colour the whole line. <b>Pick key words</b> chooses the important words for you.</li>
+<li>In the subtitle style settings you can change the font, size, colours, outline, shadow, background box and effects (word by word, highlight, word pop, typewriter, fade, pop, slide, blur).</li>
+<li>You can save subtitles as <b>.srt</b>, <b>.vtt</b> or <b>.txt</b>. When saving the video you choose whether they are <b>burned into the picture</b> (always visible) or added as a <b>track</b> that can be turned on and off.</li>
+</ul>
+<p><b>Text clips</b></p>
+<ul>
+<li>Press <b>T</b> (or the <b>Text +</b> button) to add a text clip at the playhead. Type on the picture, drag it to place it, drag a corner to resize it and drag the round handle to turn it.</li>
+<li>Text clips have font, size, colour, outline, shadow and letter spacing, plus <b>In</b>, <b>Out</b> and <b>Loop</b> animations. Click <b>Preview this text clip</b> to see them.</li>
+</ul>
+<p><b>Pictures</b></p>
+<ul>
+<li>Press <b>P</b> or use <b>Add picture&hellip;</b>. A picture shows for 5 seconds; change it with <b>Shown for</b> or by dragging its edges.</li>
+<li>Click it in the viewer to select it. Drag to move, drag a corner to resize, use the mouse wheel to scale. <b>Fit screen</b> and <b>Fill screen</b> make it cover the frame, and <b>Reset picture clip</b> undoes your changes.</li>
+<li>Pictures can overlap; the higher row is on top. Each has opacity, rotation, colour controls and a blend mode.</li>
+</ul>
+</details>
+
+<details><summary>9. Video Editor: colour, looks and animation</summary>
+<ul>
+<li><b>Video adjustments &amp; colour grading</b> (Inspector, with a video clip selected): choose a ready-made <b>Look</b> (such as Cinematic, Warm sunset, Vintage film or Black &amp; white) and apply it to this clip or all clips. Fine-tune brightness, contrast, shadows, highlights, saturation, temperature, tint, vignette and sharpen. Double-click a slider to reset it. These are applied when you export.</li>
+<li><b>Keyframes</b> (animation): click the <b>stopwatch</b> next to a property. It sets the first keyframe. After that, every change you make at a different time adds a keyframe by itself, and SayScript fills in the movement between them. Click the stopwatch again to remove all keyframes of that property.</li>
+<li>Animate opacity, size, position, rotation, brightness, contrast, saturation, and audio volume. Click a diamond on the timeline to select a keyframe, drag it to move it in time, and press Delete to remove it. <b>J</b> and <b>K</b> jump between keyframes.</li>
+<li>Each keyframe can ease: <b>Linear</b>, <b>Ease in</b>, <b>Ease out</b>, <b>Ease in-out</b> (F9 = Easy Ease) or <b>Custom Bezier</b> for your own curve.</li>
+<li>To move text across the screen: put the playhead at the start, drag the text into place and press &#9670;. Move the playhead later and drag the text to where it should end up.</li>
+</ul>
+</details>
+
+<details><summary>10. Saving (exporting) the finished video</summary>
+<ol>
+<li>Open the <b>Export video</b> menu at the top.</li>
+<li>Pick a <b>Preset</b> (YouTube 1080p or 4K, Shorts / TikTok / Reels, Instagram, Facebook / X, WhatsApp, under 10 MB, smallest file, and more), or choose <i>Custom</i> and set the <b>Video quality</b>, <b>Frame rate</b> and <b>Aspect ratio</b> yourself.</li>
+<li>Choose how to add subtitles, and <b>Save with</b> <i>Automatic</i> (uses your graphics card if it can, otherwise the processor), <i>Graphics card</i> or <i>Processor</i>.</li>
+<li>Choose the <b>Export range</b>: the whole timeline, or only between your In and Out points.</li>
+<li>Click <b>Export video</b> and choose where to save. A progress bar shows at the top; <b>Cancel</b> stops it.</li>
+</ol>
+<ul>
+<li><b>Save only part</b>: press <b>I</b> and <b>O</b> to set the In and Out points at the playhead (drag the blue flags to fine-tune, <b>X</b> clears them). Then choose <i>In&ndash;Out range</i>.</li>
+<li>Gaps between clips are saved as black picture and silence. Anything that runs past the end of the video is cut off.</li>
+<li>The picture, pictures, text and subtitles are saved exactly as you see them in the viewer.</li>
+</ul>
+</details>
+
+<details><summary>11. Photo Studio</summary>
+<p><b>Start</b>: click <b>New canvas&hellip;</b> and choose a size, or <b>Open pictures&hellip;</b> (you can also drag pictures onto the empty area). Each picture opens in its own tab at full size. <b>Templates&hellip;</b> gives ready-made designs (sale posts, quote cards, thumbnails, stories, invitations and more).</p>
+<p><b>Tools</b> (left side):</p>
+<ul>
+<li><b>Heading</b> and <b>Subtitle</b>: add text. Double-click text to edit it. The <b>T</b> tab has font, size, bold, italic, colours, outline and line gap.</li>
+<li><b>Shapes</b>: add shapes with solid or gradient fills, borders and rounded or editable corners (<b>Edit corners</b>).</li>
+<li><b>Move</b> (V): click to select; drag to move; use the handles to resize and rotate. Shift+drag a handle keeps the proportions. Drag a box on empty space, or Shift+click, to select several objects.</li>
+<li><b>Path</b> (P): click to add points, click-drag for curves, click the first point to close, double-click or Enter to finish.</li>
+<li><b>Brush</b>, <b>Marquee</b> (M: rectangle, ellipse or freehand selection, then Delete to erase that area), and <b>Eraser</b> (E: erase or restore; [ and ] change the size).</li>
+<li><b>Image</b>, <b>Emoji</b> and <b>Graphics</b>: add pictures, emoji and ready-made graphics.</li>
+</ul>
+<p><b>Side panel</b>: <b>Properties</b> has position, size, rotation, opacity, background, photo adjustments (brightness, contrast, saturation, hue, blur, curves, levels, colour balance), remove background, crop, blend mode, drop shadow, outer glow and stroke. Effects stay editable. <b>Layers</b> lists everything: drag to reorder, use the eye to hide and the lock to protect. <b>New layer</b>, <b>Copy layer</b> and <b>Delete layer</b> are there too.</p>
+<p><b>Handy keys</b>: Ctrl+D duplicate (Alt+drag also copies), Ctrl+G group and Ctrl+Shift+G ungroup, Ctrl+[ and Ctrl+] move layers back and forward. Objects snap to guides; hold Ctrl while dragging to turn snapping off.</p>
+</details>
+
+<details><summary>12. Photo Studio: pages and saving</summary>
+<ul>
+<li><b>Artboards</b>: one canvas can hold several pages. Open <b>Properties &rarr; Artboards</b> and click <b>+ Add artboard</b>. Click an artboard's name to select it and drag the name to move it.</li>
+<li><b>Export</b>: choose <b>PNG</b>, <b>JPG</b>, <b>WEBP</b>, <b>SVG (Canva)</b> or <b>PDF (all artboards)</b>, choose 1&times;, 2&times; or 3&times; size, then click <b>Export</b>. PDF makes one page per artboard.</li>
+<li><b>Save your work</b> as a <b>.saydesign</b> file to keep everything editable. SVG is for taking a design to other tools such as Canva (Canva may treat it as one grouped graphic).</li>
+<li>Photo Studio designs can also be brought into the Video Editor with the <b>Photo Studio</b> button in the Media panel.</li>
+</ul>
+</details>
+
+<details><summary>13. License, trial and updates</summary>
+<ul>
+<li><b>Trial</b>: SayScript runs fully for 15 days from its first start. After that, it asks for a license key.</li>
+<li><b>License</b>: open <b>Help &rarr; License&hellip;</b> and paste your key. If the developer asks for a <i>machine code</i>, copy it from the same window and send it.</li>
+<li><b>Updates</b>: <b>Help &rarr; Check for Updates&hellip;</b>. When a new version is ready, click <b>Restart to install update</b>. Leave <b>Check for updates automatically</b> ticked to be told when one is available. Updates work on licensed copies.</li>
+<li><b>Request a key</b> / <b>Ask the developer</b>: opens a small form (name, email, message) that goes straight to the developer. If sending is not possible, it opens your email app instead.</li>
+</ul>
+</details>
+
+<details><summary>14. Troubleshooting</summary>
+<ul>
+<li><b>An online link will not work</b>: click <b>Update downloader</b> in Transcribe and try again. Some videos are private or blocked.</li>
+<li><b>Transcribing or saving is slow</b>: choose a smaller accuracy level, or make sure Processing is on <i>Auto</i> so the graphics card is used. Close other heavy programs.</li>
+<li><b>Online transcription fails</b>: check your internet and that the Key is saved. Use <b>Change key</b> if it was entered wrongly.</li>
+<li><b>A voice will not save to a file</b>: <i>This device's voices</i> are listen-only. Use <i>Natural voices</i> to save audio.</li>
+<li><b>Export video is greyed out or says to add media</b>: add or select media on the timeline first.</li>
+<li><b>Lost your work</b>: SayScript asks to save, discard or cancel if you close with unsaved changes. Save often with <b>File &rarr; Save project</b>.</li>
+<li><b>Still stuck?</b> Open <b>Help &rarr; Q&amp;A</b> and press <b>Ask the developer</b>.</li>
+</ul>
+</details>
+      <div class="manNone" id="manualNone" hidden>Nothing found. Try another word.</div>
+    </div>
+    <form method="dialog" class="qaActions"><button type="button" id="manualMail">Ask the developer</button><button class="primary">Close</button></form>
+  </dialog>
+
   <dialog id="qaBox">
     <div class="qaHead">Questions &amp; answers</div>
     <div class="qaBody">
@@ -1389,7 +1604,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
       <details><summary>Are my files uploaded?</summary><p>Audio and video are processed on your computer. Only when you choose an <b>Online</b> accuracy option is the audio sent to Groq to be transcribed.</p></details>
       <details><summary>How long is the free trial?</summary><p>SayScript runs fully for 15 days from its first start. After that, enter a license key under <b>Help &rarr; License&hellip;</b></p></details>
       <details><summary>Do I need a license key to update?</summary><p>Yes. Updates (Help &rarr; Check for Updates) are available on licensed copies.</p></details>
-      <details><summary>I still need help</summary><p>Email <b>grei.project@gmail.com</b> or call +63 945 415 2186.</p></details>
+      <details><summary>I still need help</summary><p>Email <b>grei.project2026@gmail.com</b> or call +63 945 415 2186.</p></details>
     </div>
     <form method="dialog" class="qaActions"><button type="button" id="qaMail">Ask the developer</button><button class="primary">Close</button></form>
   </dialog>
@@ -1397,7 +1612,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
   <dialog id="aboutBox" class="aboutDialog">
     <div class="aboutHead">
       <div class="aboutBrand">SayScript <span>Pro+</span></div>
-      <div class="aboutVersion">Build version 2.12.7</div>
+      <div class="aboutVersion">Build version 2.12.9</div>
     </div>
     <div class="aboutBody">
       <p class="aboutIntro">An all-in-one creative workspace for transcription, voice generation, video editing and graphic design.</p>
@@ -1424,7 +1639,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
       </div>
       <div class="aboutSection aboutContact">
         <h3>Contact &amp; legal</h3>
-        <p>Email: <a href="mailto:grei.project@gmail.com">grei.project@gmail.com</a> <span class="aboutDot">•</span> Phone: <a href="tel:+639454152186">+63 945 415 2186</a></p>
+        <p>Email: <a href="mailto:grei.project2026@gmail.com">grei.project2026@gmail.com</a> <span class="aboutDot">•</span> Phone: <a href="tel:+639454152186">+63 945 415 2186</a></p>
         <p>Terms of use are provided in <i>LICENSE.txt</i>. Third-party components and their licences are listed in <i>THIRD-PARTY-NOTICES.txt</i>.</p>
       </div>
       <p class="aboutCopyright">© 2026 Grei Project. All rights reserved. SayScript Pro+ is a product of Grei Project. Unauthorized copying or redistribution is prohibited.</p>
@@ -2043,7 +2258,7 @@ fetch('api/online-keys').then(r => r.json()).then(j => { builtinKeyInfo = j || {
 $('onlineKey').oninput = () => { try { localStorage.setItem('sayscript-key-' + $('model').value.split(':')[1], $('onlineKey').value.trim()); } catch {} };
 // A saved key is shown greyed out and cannot be edited. "Change key" unlocks the box so a new key can be pasted.
 let keyBackup = '';
-const DEV_MAIL = 'grei.project@gmail.com';
+const DEV_MAIL = 'grei.project2026@gmail.com';
 let reqType = 'key';
 function openRequest(type) {
   reqType = type; $('reqTitle').textContent = type === 'key' ? 'Request a key' : 'Ask the developer';
@@ -6611,6 +6826,26 @@ for(const id of ['subRes','subFps','subAspect','subFit','subMode','subBox','subW
  }
  if(window.licenseBridge) $('menuLicense').onclick=()=>{closeMenus();licenseBridge.open();}; else $('menuLicense').hidden=true;
  $('menuQA').onclick=()=>{closeMenus();$('qaBox').showModal();};
+ // ---- User manual (Help > User manual, or F1) ----
+ (function(){
+  const box=$('manualBox'); if(!box) return;
+  const ds=()=>[...box.querySelectorAll('#manualBody details')];
+  const open=()=>{ if(!box.open) box.showModal(); };
+  $('menuManual').onclick=()=>{closeMenus();open();};
+  box.addEventListener('click',e=>{ if(e.target===box) box.close(); });
+  $('manualOpenAll').onclick=()=>ds().forEach(d=>d.open=true);
+  $('manualCloseAll').onclick=()=>ds().forEach(d=>d.open=false);
+  $('manualMail').onclick=()=>{ box.close(); openRequest('question'); };
+  $('manualSearch').addEventListener('input',()=>{
+    const q=$('manualSearch').value.trim().toLowerCase(); let any=false;
+    ds().forEach(d=>{ const hit=!q||d.textContent.toLowerCase().includes(q); d.hidden=!hit; if(hit) any=true; if(q) d.open=hit; });
+    $('manualNone').hidden=any;
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='F1'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.querySelector('dialog[open]:not(#manualBox)')){ e.preventDefault(); open(); }
+  });
+ })();
+
  $('menuWebsite').onclick=()=>{closeMenus();window.open('https://greiproject.github.io/sayscriptproplus/','_blank','noopener');};   // opens in the default browser
  $('menuAbout').onclick=()=>{closeMenus();$('about').click();};
  $('menuNew').onclick=()=>{closeMenus();if(currentTab==='pe')$('peNew').click();else $('projectNew').click();};

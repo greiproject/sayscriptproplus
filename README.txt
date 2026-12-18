@@ -1,7 +1,7 @@
-SayScript Pro+ (Electron) - Build version 2.12.7
+SayScript Pro+ (Electron) - Build version 2.12.9
 =====================================================================
 SayScript Pro is a product of Grei Project. Terms of use: LICENSE.txt (shown in the installer, on first start, and in About).
-Questions or permissions: grei.project@gmail.com - +63 945 415 2186
+Questions or permissions: grei.project2026@gmail.com - +63 945 415 2186
 
 This is SayScript as a standalone Windows program with its own window. It no longer needs
 Microsoft Edge, Chrome or Python: the window engine is built in.
@@ -235,5 +235,10 @@ Photo Studio updates in 2.11.14:
 
 REQUEST-A-KEY FORM (version 2.12.6)
   "Request a key" and Help > Q&A > "Ask the developer" open a form (name, email, message). It posts to the web address in request-config.json.
-  Leave "url" empty and the form opens the user's own email app instead (addressed to grei.project@gmail.com).
+  Leave "url" empty and the form opens the user's own email app instead (addressed to grei.project2026@gmail.com).
   To receive requests directly in your inbox, set up the free Google Apps Script described in "Request-a-key setup guide.txt" and paste its web app address into request-config.json before building.
+
+VERSION 2.12.8 - USER MANUAL
+  * Help > User manual (or press F1) opens a searchable manual covering every tab. The text lives in SayScript.html (dialog "manualBox").
+  * index.html in the project folder is the download web page (GitHub Pages). Its version number updates itself when you build.
+    It is not packed into the installer. To publish it: repository Settings > Pages > Deploy from a branch > main, folder / (root).

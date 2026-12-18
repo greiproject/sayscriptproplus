@@ -1,0 +1,5 @@
+SayScript Pro+ v2.12.8
+
+- New Help > User manual (or press F1): a step-by-step manual for Transcribe, Text to speech, Video Editor, Photo Studio, saving, license and updates, with a search box and Open all / Close all buttons.
+- The manual has an "Ask the developer" button that opens the same form as Help > Q&A.
+- Includes everything from v2.12.7 (request form sends to the developer's Google Apps Script).
