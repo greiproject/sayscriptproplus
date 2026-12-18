@@ -1,0 +1,8 @@
+SayScript Pro+ v2.11.20
+
+Updates are found automatically
+- SayScript now looks for a new version by itself: a few seconds after it opens, and again every 30 minutes while it stays open.
+  You no longer have to press Check for Updates. A window appears only when a NEW version exists (once per version).
+- Help > Check for Updates and the About button still work any time.
+- Switch the automatic check off under Help > Check for updates automatically.
+- Includes v2.11.19: the installer has no built-in Groq key (paste your own in the API key box under Accuracy).

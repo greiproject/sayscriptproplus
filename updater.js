@@ -11,7 +11,7 @@ try { ({ autoUpdater } = require('electron-updater')); } catch { autoUpdater = n
 
 let getWin = () => null, hooks = { isDirty: () => false, allowClose: () => {} };
 let state = { state: 'idle', version: '', percent: 0, message: '' };
-let busy = false, manual = false, downloadedVersion = '', declinedVersion = '', wired = false;
+let busy = false, prompting = false, manual = false, downloadedVersion = '', declinedVersion = '', wired = false;
 
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const prefsFile = () => path.join(app.getPath('userData'), 'update-prefs.json');
@@ -26,6 +26,7 @@ function say(next) {
   buildMenu();
 }
 function box(opts) { const w = getWin(); return dialog.showMessageBox(w && !w.isDestroyed() ? w : undefined, Object.assign({ type: 'info', noLink: true, title: 'SayScript Pro+ updates' }, opts)); }
+async function ask(opts) { prompting = true; try { return await ask(opts); } finally { prompting = false; } }
 function progress(p) { const w = getWin(); if (w && !w.isDestroyed()) w.setProgressBar(p); }
 
 function buildMenu() {
@@ -56,7 +57,7 @@ function wire() {
   autoUpdater.on('update-available', async info => {
     busy = false; say({ state: 'available', version: info.version, message: 'Version ' + info.version + ' is available.' });
     if (!manual && declinedVersion === info.version) return;
-    const r = await box({ message: 'SayScript Pro+ ' + info.version + ' is available', detail: 'You have version ' + app.getVersion() + '. Download the update now? You can keep working while it downloads.', buttons: ['Download', 'Later'], defaultId: 0, cancelId: 1 });
+    const r = await ask({ message: 'SayScript Pro+ ' + info.version + ' is available', detail: 'You have version ' + app.getVersion() + '. Download the update now? You can keep working while it downloads.', buttons: ['Download', 'Later'], defaultId: 0, cancelId: 1 });
     if (r.response !== 0) { declinedVersion = info.version; return; }
     busy = true; say({ state: 'downloading', percent: 0, message: 'Downloading version ' + info.version + '...' });
     autoUpdater.downloadUpdate().catch(fail);
@@ -70,10 +71,10 @@ function wire() {
     busy = false; progress(-1); downloadedVersion = info.version;
     say({ state: 'downloaded', version: info.version, message: 'Version ' + info.version + ' is ready to install.' });
     if (hooks.isDirty()) {
-      await box({ message: 'Update ' + info.version + ' is ready', detail: 'You have unsaved changes. Save your project first, then choose Help > Restart to Install Version ' + info.version + '. It also installs automatically the next time you close SayScript.', buttons: ['OK'] });
+      await ask({ message: 'Update ' + info.version + ' is ready', detail: 'You have unsaved changes. Save your project first, then choose Help > Restart to Install Version ' + info.version + '. It also installs automatically the next time you close SayScript.', buttons: ['OK'] });
       return;
     }
-    const r = await box({ message: 'Update ' + info.version + ' is ready to install', detail: 'SayScript Pro+ will close, install the update and open again.', buttons: ['Restart now', 'Later'], defaultId: 0, cancelId: 1 });
+    const r = await ask({ message: 'Update ' + info.version + ' is ready to install', detail: 'SayScript Pro+ will close, install the update and open again.', buttons: ['Restart now', 'Later'], defaultId: 0, cancelId: 1 });
     if (r.response === 0) restartNow();
   });
   autoUpdater.on('error', fail);
@@ -87,9 +88,10 @@ function fail(err) {
 }
 
 async function check(isManual) {
+  if (prompting && !isManual) return;       // a question is already on screen
   manual = !!isManual;
   if (busy) { if (manual) box({ message: 'An update check or download is already running.' }); return; }
-  if (downloadedVersion) { if (manual) { const r = await box({ message: 'Update ' + downloadedVersion + ' is already downloaded', detail: 'Restart SayScript Pro+ to install it.', buttons: ['Restart now', 'Later'], defaultId: 0, cancelId: 1 }); if (r.response === 0 && !hooks.isDirty()) restartNow(); } return; }
+  if (downloadedVersion) { if (manual) { const r = await ask({ message: 'Update ' + downloadedVersion + ' is already downloaded', detail: 'Restart SayScript Pro+ to install it.', buttons: ['Restart now', 'Later'], defaultId: 0, cancelId: 1 }); if (r.response === 0 && !hooks.isDirty()) restartNow(); } return; }
   if (!app.isPackaged || !autoUpdater) {
     say({ state: 'unsupported', message: 'Updates work in the installed version.' });
     if (manual) box({ message: 'Updates only work in the installed version', detail: 'Install SayScript-Pro-Plus-Setup.exe once. After that, Help > Check for Updates works.' });
@@ -113,6 +115,12 @@ function register(winGetter, h) {
   ipcMain.handle('update:state', () => Object.assign({ current: app.getVersion() }, state));
   buildMenu();
 }
-function startAutoCheck() { if (autoCheckOn()) setTimeout(() => check(false), 8000); }
+// Looks for updates by itself: a few seconds after SayScript starts, then again every 30 minutes while it stays open.
+// Silent unless a NEW version exists (you are asked once per version). Switch off: Help > Check for updates automatically.
+const EVERY_MS = 30 * 60 * 1000;
+function startAutoCheck() {
+  setTimeout(() => { if (autoCheckOn()) check(false); }, 8000);
+  setInterval(() => { if (autoCheckOn()) check(false); }, EVERY_MS);
+}
 
 module.exports = { register, check, startAutoCheck };
