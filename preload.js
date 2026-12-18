@@ -30,6 +30,10 @@ contextBridge.exposeInMainWorld('updateBridge', {
   setAuto: value => ipcRenderer.invoke('update:set-auto', !!value),
   restart: () => ipcRenderer.invoke('update:restart')
 });
+contextBridge.exposeInMainWorld('supportBridge', {
+  send: data => ipcRenderer.invoke('support:send', data),
+  configured: () => ipcRenderer.invoke('support:configured')
+});
 contextBridge.exposeInMainWorld('windowBridge', {
   setTitleBar: (color, symbolColor) => ipcRenderer.send('win:titlebar', { color, symbolColor }),
   close: () => ipcRenderer.send('win:close')

@@ -5,6 +5,7 @@ const path = require('path'), cp = require('child_process');
 const { createServer } = require('./server');
 const googleDrive = require('./google-drive');
 const localSave = require('./local-save');
+const support = require('./support');
 const updater = require('./updater');
 const license = require('./license');
 
@@ -21,6 +22,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 let win, srv, projectPath = '', projectDirty = false, permitWindowClose = false, closePromptOpen = false;
 googleDrive.register(() => win);
 localSave.register(() => win);
+support.register();
 ipcMain.on('win:titlebar', (_e, c) => {   // page tells us its theme colours so the window buttons match the top bar
   try {
     if (!win || win.isDestroyed() || !c || typeof win.setTitleBarOverlay !== 'function') return;

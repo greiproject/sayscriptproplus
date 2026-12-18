@@ -1,0 +1,6 @@
+SayScript Pro+ v2.12.6
+
+- "Request a key" now opens a form (name, email, message) that is sent straight to the developer. If direct sending is not set up or fails, it opens the user's email app instead.
+- Help > Q&A has an "Ask the developer" button that opens the same form.
+- New request-config.json holds the address the form sends to (see README.txt).
+- Includes everything from v2.12.5.

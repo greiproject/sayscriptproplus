@@ -838,6 +838,30 @@ html.desktop #topMenu .topMenuBtn{padding:5px 12px}
 html.desktop .topDrop{top:calc(100% + 1px);border-radius:0 0 12px 12px}
 html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width:360px}
 </style>
+<style id="qaCss">
+.keyAsk{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--bg)}
+.keyAsk p{margin:0;font-size:.84rem}.keyAsk small{color:var(--muted);font-size:.7rem;line-height:1.35}
+.keyAsk button{justify-self:start}
+#qaBox{width:min(620px,calc(100vw - 28px));max-height:86vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}
+#qaBox::backdrop{background:#0008}
+#qaBox .qaHead{padding:16px 22px 12px;border-bottom:1px solid var(--line);font-size:1.1rem;font-weight:750}
+#qaBox .qaBody{padding:10px 22px;overflow-y:auto;max-height:calc(86vh - 130px)}
+#qaBox details{border-bottom:1px solid var(--line);padding:9px 0}
+#qaBox summary{cursor:pointer;font-weight:600;font-size:.88rem}
+#qaBox details p{margin:7px 0 2px;color:var(--muted);font-size:.82rem;line-height:1.5}
+#qaBox .qaActions{display:flex;gap:8px;justify-content:flex-end;padding:12px 22px 16px;border-top:1px solid var(--line)}
+#reqBox{text-align:left;width:min(460px,calc(100vw - 28px));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}
+#reqBox::backdrop{background:#0008}
+#reqBox .qaHead{padding:16px 22px 12px;border-bottom:1px solid var(--line);font-size:1.1rem;font-weight:750}
+#reqBox .reqBody{padding:12px 22px;display:grid;gap:10px}
+#reqBox .reqBody p{margin:0;color:var(--muted);font-size:.84rem}
+#reqBox label{display:grid;gap:4px;font-size:.78rem;color:var(--muted)}
+#reqBox input[type=text],#reqBox input[type=email],#reqBox textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem;user-select:text}
+#reqBox textarea{resize:vertical}
+#reqBox #reqStatus{min-height:1.2em;font-size:.82rem}
+#reqBox #reqStatus[data-kind=err]{color:#ff8a80}#reqBox #reqStatus[data-kind=ok]{color:#7be0a0}
+#reqBox .qaActions{display:flex;gap:8px;justify-content:flex-end;padding:10px 22px 16px;border-top:1px solid var(--line)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="gradeF" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer><feFuncR id="gfR" type="table" tableValues="0 1"/><feFuncG id="gfG" type="table" tableValues="0 1"/><feFuncB id="gfB" type="table" tableValues="0 1"/></feComponentTransfer><feConvolveMatrix id="gfK" order="3" kernelMatrix="0 0 0 0 1 0 0 0 0" divisor="1" preserveAlpha="true" edgeMode="duplicate"/></filter></svg>
@@ -871,14 +895,14 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
   </div></div>
   <div id="topExport" class="topExport" hidden role="status" aria-live="polite"><span id="topExpText"></span><progress id="topExpBar" max="1"></progress><button type="button" id="topExpStop" title="Stop saving the video">Cancel</button></div>
   <div class="topGroup" id="helpMenuGroup" hidden><button class="topMenuBtn" id="helpMenuBtn" aria-expanded="false">Help ▾</button><div class="topDrop" role="menu">
-    <button type="button" id="menuCheckUpdates">Check for Updates…</button><button type="button" id="menuRestartUpdate" hidden>Restart to install update</button><button type="button" id="menuAutoUpdate" role="menuitemcheckbox" aria-checked="true">✓ Check for updates automatically</button><div class="divider"></div><button type="button" id="menuWebsite">Website &amp; downloads</button><button type="button" id="menuLicense">License…</button><button type="button" id="menuAbout">About SayScript Pro+</button>
+    <button type="button" id="menuCheckUpdates">Check for Updates…</button><button type="button" id="menuRestartUpdate" hidden>Restart to install update</button><button type="button" id="menuAutoUpdate" role="menuitemcheckbox" aria-checked="true">✓ Check for updates automatically</button><div class="divider"></div><button type="button" id="menuQA">Q&amp;A</button><button type="button" id="menuWebsite">Website &amp; downloads</button><button type="button" id="menuLicense">License…</button><button type="button" id="menuAbout">About SayScript Pro+</button>
   </div></div>
   <span class="menuSpacer"></span><span class="topHint">SayScript Pro+</span>
 </nav>
 <div id="app">
 <aside id="side">
   <h1>SayScript <em>Pro+</em></h1>
-  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.4</div>
+  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.7</div>
   <div id="licLine" style="display:none;padding:0 8px 8px;font-size:.72rem"><span id="licText"></span> <a href="#" id="licBtn" style="color:var(--accent)">Enter license key</a></div>
   <nav class="tabs" role="tablist" aria-label="Tools" aria-orientation="vertical">
     <button role="tab" data-tab="stt" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Transcribe</button>
@@ -1340,10 +1364,40 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
     </div>
   </dialog>
 
+  <dialog id="reqBox">
+    <form id="reqForm" novalidate>
+      <div class="qaHead" id="reqTitle">Request a key</div>
+      <div class="reqBody">
+        <p id="reqIntro"></p>
+        <label>Your name<input id="reqName" type="text" maxlength="100" autocomplete="name" placeholder="Full name" required></label>
+        <label>Your email<input id="reqEmail" type="email" maxlength="160" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Message<textarea id="reqMsg" rows="4" maxlength="2000"></textarea></label>
+        <input id="reqWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+        <p id="reqStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="qaActions"><button type="button" id="reqCancel">Cancel</button><button type="submit" id="reqSend" class="primary">Send</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="qaBox">
+    <div class="qaHead">Questions &amp; answers</div>
+    <div class="qaBody">
+      <details open><summary>What is the Key?</summary><p>The Key lets SayScript send your audio to the online transcription service (Groq) for the most accurate result. The offline options on this tab do not need it.</p></details>
+      <details><summary>How do I get a key?</summary><p>Ask the developer. In the Transcribe tab, click <b>Request a key</b> above the Key box, enter your name and email, and press Send. The developer replies to your email with the key.</p></details>
+      <details><summary>How do I change my key?</summary><p>Once a key is saved, the box is greyed out so it cannot be changed by accident. Click <b>Change key</b> below the box, paste the new key, then press Enter.</p></details>
+      <details><summary>Is my key safe?</summary><p>The key is kept on this computer only and is shown as dots. Do not share it with other people.</p></details>
+      <details><summary>Are my files uploaded?</summary><p>Audio and video are processed on your computer. Only when you choose an <b>Online</b> accuracy option is the audio sent to Groq to be transcribed.</p></details>
+      <details><summary>How long is the free trial?</summary><p>SayScript runs fully for 15 days from its first start. After that, enter a license key under <b>Help &rarr; License&hellip;</b></p></details>
+      <details><summary>Do I need a license key to update?</summary><p>Yes. Updates (Help &rarr; Check for Updates) are available on licensed copies.</p></details>
+      <details><summary>I still need help</summary><p>Email <b>grei.project@gmail.com</b> or call +63 945 415 2186.</p></details>
+    </div>
+    <form method="dialog" class="qaActions"><button type="button" id="qaMail">Ask the developer</button><button class="primary">Close</button></form>
+  </dialog>
+
   <dialog id="aboutBox" class="aboutDialog">
     <div class="aboutHead">
       <div class="aboutBrand">SayScript <span>Pro+</span></div>
-      <div class="aboutVersion">Build version 2.12.4</div>
+      <div class="aboutVersion">Build version 2.12.7</div>
     </div>
     <div class="aboutBody">
       <p class="aboutIntro">An all-in-one creative workspace for transcription, voice generation, video editing and graphic design.</p>
@@ -1460,6 +1514,11 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
         </select>
       </label>
       <div id="onlineBox" class="stack" hidden>
+        <div id="keyAsk" class="keyAsk" hidden>
+          <p>Don't have a key? <b>Ask the developer for the key.</b></p>
+          <button type="button" id="keyAskBtn" class="primary">Request a key</button>
+          <small>Fill in your name and email and your request is sent straight to the developer.</small>
+        </div>
         <label><span id="onlineKeyLabel">Key</span>
           <input id="onlineKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key here">
         </label>
@@ -1984,15 +2043,45 @@ fetch('api/online-keys').then(r => r.json()).then(j => { builtinKeyInfo = j || {
 $('onlineKey').oninput = () => { try { localStorage.setItem('sayscript-key-' + $('model').value.split(':')[1], $('onlineKey').value.trim()); } catch {} };
 // A saved key is shown greyed out and cannot be edited. "Change key" unlocks the box so a new key can be pasted.
 let keyBackup = '';
+const DEV_MAIL = 'grei.project@gmail.com';
+let reqType = 'key';
+function openRequest(type) {
+  reqType = type; $('reqTitle').textContent = type === 'key' ? 'Request a key' : 'Ask the developer';
+  $('reqIntro').textContent = type === 'key' ? 'Tell us who you are and the developer will send you a key by email.' : 'Send your question to the developer. The reply comes to your email.';
+  $('reqMsg').placeholder = type === 'key' ? 'Anything you want us to know (optional)' : 'Your question';
+  $('reqStatus').textContent = ''; $('reqStatus').dataset.kind = ''; $('reqSend').disabled = false;
+  $('reqBox').showModal(); $('reqName').focus();
+}
+$('keyAskBtn').onclick = () => openRequest('key');
+$('reqCancel').onclick = () => $('reqBox').close();
+function reqMailFallback(d) {   // no direct sending available: open the user's own email app with the same details
+  const ver = (document.querySelector('.aboutVersion') || {}).textContent || '';
+  const body = 'Hello,\n\n' + (d.message || (reqType === 'key' ? 'I would like to request a key for SayScript Pro+.' : '')) + '\n\nName: ' + d.name + '\nEmail: ' + d.email + '\n' + ver + '\n';
+  window.open('mailto:' + DEV_MAIL + '?subject=' + encodeURIComponent(reqType === 'key' ? 'SayScript Pro+ key request' : 'SayScript Pro+ question') + '&body=' + encodeURIComponent(body), '_blank');
+}
+$('reqForm').onsubmit = async e => {
+  e.preventDefault();
+  const st = $('reqStatus'), say = (t, k) => { st.textContent = t; st.dataset.kind = k || ''; };
+  const d = { type: reqType, name: $('reqName').value.trim(), email: $('reqEmail').value.trim(), message: $('reqMsg').value.trim(), website: $('reqWebsite').value, version: (document.querySelector('.aboutVersion') || {}).textContent || '' };
+  if (!d.name) { say('Please enter your name.', 'err'); $('reqName').focus(); return; }
+  if (!/^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/.test(d.email)) { say('Please enter a valid email address.', 'err'); $('reqEmail').focus(); return; }
+  $('reqSend').disabled = true; say('Sending…');
+  let r = { ok: false, reason: 'failed' };
+  try { if (window.supportBridge) r = await supportBridge.send(d); else r = { ok: false, reason: 'not-configured' }; } catch { r = { ok: false, reason: 'failed' }; }
+  if (r.ok) { say('Thank you! Your message was sent. The developer will reply to ' + d.email + '.', 'ok'); setTimeout(() => { if ($('reqBox').open) $('reqBox').close(); $('reqMsg').value = ''; }, 2600); return; }
+  if (r.reason === 'wait') { say('Please wait a few seconds before sending again.', 'err'); $('reqSend').disabled = false; return; }
+  say('Could not send it directly, so your email app is opening instead. Press Send there.', 'err'); reqMailFallback(d); $('reqSend').disabled = false;
+};
 function lockKeyIfSaved() {
   const has = !!$('onlineKey').value.trim();
   $('onlineKey').disabled = has; $('onlineKey').style.opacity = has ? '.55' : ''; $('onlineKey').style.cursor = has ? 'not-allowed' : '';
   $('onlineKeyChange').hidden = !has;
+  $('keyAsk').hidden = has;
 }
 $('onlineKeyChange').onclick = () => {
   keyBackup = $('onlineKey').value;
   $('onlineKey').disabled = false; $('onlineKey').style.opacity = ''; $('onlineKey').style.cursor = '';
-  $('onlineKey').value = ''; $('onlineKeyChange').hidden = true; $('onlineKey').focus();
+  $('onlineKey').value = ''; $('onlineKeyChange').hidden = true; $('keyAsk').hidden = false; $('onlineKey').focus();
 };
 $('onlineKey').addEventListener('change', () => {   // Enter or click away: keep the new key and lock again; if left empty, keep the old key
   if (!$('onlineKey').value.trim() && keyBackup) { $('onlineKey').value = keyBackup; $('onlineKey').oninput(); }
@@ -2088,6 +2177,8 @@ if (window.updateBridge) {   // desktop app: update button inside About (Help > 
   updateBridge.state().then(updShow).catch(() => {});
   $('updCheck').onclick = () => { $('updStatus').textContent = 'Checking for updates...'; updateBridge.check().catch(() => {}); };
 }
+$('qaBox').onclick = e => { if (e.target === $('qaBox')) $('qaBox').close(); };
+$('qaMail').onclick = () => { $('qaBox').close(); openRequest('question'); };
 $('aboutBox').onclick = e => { if (e.target === $('aboutBox')) $('aboutBox').close(); };
 
 // Find out what this device can use, and offer only those modes.
@@ -6519,6 +6610,7 @@ for(const id of ['subRes','subFps','subAspect','subFit','subMode','subBox','subW
    $('menuAutoUpdate').onclick=async()=>{try{autoShow(await updateBridge.setAuto($('menuAutoUpdate').getAttribute('aria-checked')!=='true'));}catch{}};
  }
  if(window.licenseBridge) $('menuLicense').onclick=()=>{closeMenus();licenseBridge.open();}; else $('menuLicense').hidden=true;
+ $('menuQA').onclick=()=>{closeMenus();$('qaBox').showModal();};
  $('menuWebsite').onclick=()=>{closeMenus();window.open('https://greiproject.github.io/sayscriptproplus/','_blank','noopener');};   // opens in the default browser
  $('menuAbout').onclick=()=>{closeMenus();$('about').click();};
  $('menuNew').onclick=()=>{closeMenus();if(currentTab==='pe')$('peNew').click();else $('projectNew').click();};

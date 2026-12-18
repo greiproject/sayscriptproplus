@@ -1,0 +1,5 @@
+SayScript Pro+ v2.12.5
+
+- Above the Key box: "Ask the developer for the key" with a "Request a key by email" button that opens an email to the developer.
+- New Help > Q&A window with answers to common questions.
+- Includes everything from v2.12.4.

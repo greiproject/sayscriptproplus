@@ -1,0 +1,5 @@
+SayScript Pro+ v2.12.7
+
+- request-config.json now contains the developer's Google Apps Script web app address, so "Request a key" and Help > Q&A > "Ask the developer" send straight to the developer's inbox out of the box.
+- If the send fails (offline, script not reachable), the form still falls back to opening the user's email app.
+- Includes everything from v2.12.6.

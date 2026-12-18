@@ -1,4 +1,4 @@
-SayScript Pro+ (Electron) - Build version 2.12.4
+SayScript Pro+ (Electron) - Build version 2.12.7
 =====================================================================
 SayScript Pro is a product of Grei Project. Terms of use: LICENSE.txt (shown in the installer, on first start, and in About).
 Questions or permissions: grei.project@gmail.com - +63 945 415 2186
@@ -231,3 +231,9 @@ Photo Studio updates in 2.11.14:
 - Artboards: one canvas can hold several pages. Properties tab > Artboards > "+ Add artboard". Click an artboard's name on the canvas to select it, drag the name to move the artboard with everything on it.
 - Save as PDF: one PDF page per artboard (Artboards > Save as PDF, or choose PDF next to Export). PNG / JPG / WEBP / SVG export saves the selected artboard.
 - Artboards are stored in the .saydesign project file. See CHANGELOG-v2.11.14.txt.
+
+
+REQUEST-A-KEY FORM (version 2.12.6)
+  "Request a key" and Help > Q&A > "Ask the developer" open a form (name, email, message). It posts to the web address in request-config.json.
+  Leave "url" empty and the form opens the user's own email app instead (addressed to grei.project@gmail.com).
+  To receive requests directly in your inbox, set up the free Google Apps Script described in "Request-a-key setup guide.txt" and paste its web app address into request-config.json before building.
