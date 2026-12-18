@@ -1,0 +1,8 @@
+SayScript Pro+ v2.12.1
+
+Updates are for licensed copies only
+- Help > Check for Updates, the About button and the automatic checks now work only when a valid license key is entered.
+- During the 15-day trial, or after it ends, "Check for Updates" explains that updates need a license key and offers to open the License window.
+  The automatic checks stay quiet until a key is entered.
+- A key with a "Valid until" date stops giving updates after that date.
+- Includes everything from v2.12.0 (trial and license keys).

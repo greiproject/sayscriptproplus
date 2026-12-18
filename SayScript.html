@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SayScript Pro+</title>
+<script>if (window.windowBridge) document.documentElement.classList.add('desktop');</script>
 <script>try { let t = localStorage.getItem('sayscript-theme'); if (!t || t === 'vdw') t = 'graphite'; document.documentElement.dataset.theme = t; } catch { document.documentElement.dataset.theme = 'graphite'; }</script>
 <link rel="icon" href="data:image/png;base64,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">
 <style>
@@ -824,12 +825,25 @@
   .peRow.g2 > .peF select, .peRow.g3 > .peF select, .peRow.g4 > .peF select, .peRow.g2 > .peF input, .peRow.g3 > .peF input, .peRow.g4 > .peF input { width:100%; min-width:0; }
   .peRow.g2 > .peF button { width:100%; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 </style>
+<style id="desktopFrameCss">
+/* Desktop app: no native title bar / menu bar. The in-page top bar is the title bar (drag it to move the window)
+   and the OS window buttons are drawn at its right end. */
+html.desktop body{padding:0}
+html.desktop #app{margin:0 12px 12px}
+html.desktop #topMenu{margin:0 0 12px;height:40px;min-height:40px;padding:0 8px 0 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;
+  -webkit-app-region:drag;padding-right:max(8px,calc(100vw - env(titlebar-area-width, calc(100vw - 140px)) + 8px))}
+html.desktop #topMenu::after{display:none}
+html.desktop #topMenu button,html.desktop #topMenu .topDrop,html.desktop #topMenu .topExport,html.desktop #topMenu input,html.desktop #topMenu select,html.desktop #topMenu label{-webkit-app-region:no-drag}
+html.desktop #topMenu .topMenuBtn{padding:5px 12px}
+html.desktop .topDrop{top:calc(100% + 1px);border-radius:0 0 12px 12px}
+html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width:360px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="gradeF" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer><feFuncR id="gfR" type="table" tableValues="0 1"/><feFuncG id="gfG" type="table" tableValues="0 1"/><feFuncB id="gfB" type="table" tableValues="0 1"/></feComponentTransfer><feConvolveMatrix id="gfK" order="3" kernelMatrix="0 0 0 0 1 0 0 0 0" divisor="1" preserveAlpha="true" edgeMode="duplicate"/></filter></svg>
 <nav id="topMenu" aria-label="Application menu">
   <div class="topGroup" id="fileMenuGroup"><button class="topMenuBtn" id="fileMenuBtn" aria-expanded="false">File ▾</button><div class="topDrop" role="menu">
-    <button type="button" id="menuNewTranscript">New transcription</button><button type="button" id="menuNew">New project</button><button type="button" id="menuOpen">Open project…</button><button type="button" id="menuSave">Save project</button><button type="button" id="menuSaveAs">Save project as…</button><div class="divider"></div><button type="button" id="menuKeys">Keyboard shortcuts</button>
+    <button type="button" id="menuNewTranscript">New transcription</button><button type="button" id="menuNew">New project</button><button type="button" id="menuOpen">Open project…</button><button type="button" id="menuSave">Save project</button><button type="button" id="menuSaveAs">Save project as…</button><div class="divider"></div><button type="button" id="menuKeys">Keyboard shortcuts</button><button type="button" id="menuExit" hidden>Exit</button>
   </div></div>
   <div class="topGroup" id="exportMenuGroup"><button class="topMenuBtn" id="exportMenuBtn" aria-expanded="false">Export video ▾</button><div class="topDrop exportDrop" role="group" aria-label="Video export settings">
     <label>Preset (YouTube and others)<select id="subPreset"><option value="custom">Custom (my own settings)</option><optgroup label="YouTube"><option value="yt1080">YouTube 1080p</option><option value="yt4k">YouTube 4K</option><option value="short">YouTube Shorts / TikTok / Reels (9:16)</option></optgroup><optgroup label="Social"><option value="igfeed">Instagram feed (4:5)</option><option value="fbx">Facebook / X (Twitter) 1080p</option></optgroup><optgroup label="Small files"><option value="chat">WhatsApp / Telegram (small)</option><option value="mb10">Discord / email (under 10 MB)</option><option value="tiny">Smallest file (H.265, 720p)</option><option value="keep">High quality, smaller file (H.265)</option></optgroup></select></label>
@@ -856,12 +870,16 @@
     <progress id="subBar" max="1" hidden></progress><p id="subNote"></p>
   </div></div>
   <div id="topExport" class="topExport" hidden role="status" aria-live="polite"><span id="topExpText"></span><progress id="topExpBar" max="1"></progress><button type="button" id="topExpStop" title="Stop saving the video">Cancel</button></div>
+  <div class="topGroup" id="helpMenuGroup" hidden><button class="topMenuBtn" id="helpMenuBtn" aria-expanded="false">Help ▾</button><div class="topDrop" role="menu">
+    <button type="button" id="menuCheckUpdates">Check for Updates…</button><button type="button" id="menuRestartUpdate" hidden>Restart to install update</button><button type="button" id="menuAutoUpdate" role="menuitemcheckbox" aria-checked="true">✓ Check for updates automatically</button><div class="divider"></div><button type="button" id="menuLicense">License…</button><button type="button" id="menuAbout">About SayScript Pro+</button>
+  </div></div>
   <span class="menuSpacer"></span><span class="topHint">SayScript Pro+</span>
 </nav>
 <div id="app">
 <aside id="side">
   <h1>SayScript <em>Pro+</em></h1>
-  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.11.20</div>
+  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.1</div>
+  <div id="licLine" style="display:none;padding:0 8px 8px;font-size:.72rem"><span id="licText"></span> <a href="#" id="licBtn" style="color:var(--accent)">Enter license key</a></div>
   <nav class="tabs" role="tablist" aria-label="Tools" aria-orientation="vertical">
     <button role="tab" data-tab="stt" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Transcribe</button>
     <button role="tab" data-tab="tts" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Text to speech</button>
@@ -1325,7 +1343,7 @@
   <dialog id="aboutBox" class="aboutDialog">
     <div class="aboutHead">
       <div class="aboutBrand">SayScript <span>Pro+</span></div>
-      <div class="aboutVersion">Build version 2.11.20</div>
+      <div class="aboutVersion">Build version 2.12.1</div>
     </div>
     <div class="aboutBody">
       <p class="aboutIntro">An all-in-one creative workspace for transcription, voice generation, video editing and graphic design.</p>
@@ -2027,8 +2045,22 @@ if ($('theme').value !== document.documentElement.dataset.theme) $('theme').valu
 $('theme').onchange = () => {
   document.documentElement.dataset.theme = $('theme').value;
   try { localStorage.setItem('sayscript-theme', $('theme').value); } catch {}
+  syncTitleBarColors();
 };
+function syncTitleBarColors() {   // desktop app: colour the OS window buttons to match the in-page top bar
+  if (!window.windowBridge) return;
+  requestAnimationFrame(() => { try {
+    const cs = getComputedStyle(document.documentElement);
+    windowBridge.setTitleBar(cs.getPropertyValue('--card').trim(), cs.getPropertyValue('--text').trim());
+  } catch {} });
+}
+syncTitleBarColors();
 $('about').onclick = () => $('aboutBox').showModal();
+if (window.licenseBridge) {   // trial / license line under the version number
+  const licShow = st => { if (!st) return; $('licLine').style.display = ''; $('licText').textContent = st.message || ''; $('licBtn').style.display = st.mode === 'licensed' ? 'none' : ''; };
+  licenseBridge.status().then(licShow).catch(() => {}); licenseBridge.onChange(licShow);
+  $('licBtn').onclick = e => { e.preventDefault(); licenseBridge.open(); };
+}
 if (window.updateBridge) {   // desktop app: update button inside About (Help > Check for Updates does the same)
   $('aboutUpdates').hidden = false;
   const updShow = st => { if (st && st.message) $('updStatus').textContent = st.message; $('updCheck').disabled = !!st && (st.state === 'checking' || st.state === 'downloading'); };
@@ -6416,7 +6448,7 @@ for(const id of ['subRes','subFps','subAspect','subFit','subMode','subBox','subW
 <script>
 (()=>{
  const $=id=>document.getElementById(id);
- const groups=['fileMenuGroup','exportMenuGroup'];
+ const groups=['fileMenuGroup','exportMenuGroup','helpMenuGroup'];
  function closeMenus(except){groups.forEach(id=>{if(id!==except){const g=$(id);g.classList.remove('open');g.querySelector('.topMenuBtn').setAttribute('aria-expanded','false');}});}
  groups.forEach(id=>{
    const group=$(id), btn=group.querySelector('.topMenuBtn'), drop=group.querySelector('.topDrop');
@@ -6451,6 +6483,23 @@ for(const id of ['subRes','subFps','subAspect','subFit','subMode','subBox','subW
  $('menuSave').onclick=()=>{closeMenus();if(currentTab==='pe')$('peSaveProject').click();else $('projectSave').click();};
  $('menuSaveAs').onclick=()=>{closeMenus();if(currentTab==='pe')$('peSaveProject').click();else $('projectSave').click();};
  $('menuKeys').onclick=()=>$('keysBtn').click();
+ // ---- Help menu + Exit (desktop app only; replaces the old native File / Help menu bar) ----
+ if(window.windowBridge){ $('menuExit').hidden=false; $('menuExit').onclick=()=>{closeMenus();windowBridge.close();}; }
+ if(window.updateBridge){
+   $('helpMenuGroup').hidden=false;
+   const autoShow=on=>{$('menuAutoUpdate').textContent=(on?'✓ ':'    ')+'Check for updates automatically';$('menuAutoUpdate').setAttribute('aria-checked',String(!!on));};
+   const updShowMenu=st=>{if(!st)return;
+     if(st.downloaded||st.state==='downloaded'){$('menuRestartUpdate').hidden=false;$('menuRestartUpdate').textContent='Restart to install version '+(st.downloaded||st.version||'');}
+     $('menuCheckUpdates').disabled=(st.state==='checking'||st.state==='downloading');
+     $('menuCheckUpdates').textContent=st.state==='checking'?'Checking for updates…':'Check for Updates…';};
+   updateBridge.onStatus(updShowMenu); updateBridge.state().then(updShowMenu).catch(()=>{});
+   updateBridge.getAuto().then(autoShow).catch(()=>{});
+   $('menuCheckUpdates').onclick=()=>{closeMenus();updateBridge.check().catch(()=>{});};
+   $('menuRestartUpdate').onclick=()=>{closeMenus();updateBridge.restart().catch(()=>{});};
+   $('menuAutoUpdate').onclick=async()=>{try{autoShow(await updateBridge.setAuto($('menuAutoUpdate').getAttribute('aria-checked')!=='true'));}catch{}};
+ }
+ if(window.licenseBridge) $('menuLicense').onclick=()=>{closeMenus();licenseBridge.open();}; else $('menuLicense').hidden=true;
+ $('menuAbout').onclick=()=>{closeMenus();$('about').click();};
  $('menuNew').onclick=()=>{closeMenus();if(currentTab==='pe')$('peNew').click();else $('projectNew').click();};
  $('menuNewTranscript').onclick=()=>{closeMenus();setTab('stt');newTranscription();};
  syncTopMenus(currentTab);

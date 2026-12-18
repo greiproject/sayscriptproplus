@@ -1,0 +1,13 @@
+SayScript Pro+ v2.12.0
+
+New: 15-day trial and license keys
+- The first time SayScript opens, a 15-day trial starts. Everything works during the trial. A line under the version number shows
+  the days left, with an "Enter license key" link (also Help > License...).
+- When the trial ends SayScript opens a License window instead of the app. Pasting a valid key unlocks the full version for good.
+  Projects and settings are kept.
+- Keys are made by the owner with SayScript-KeyMaker.html (a private file that is NOT part of the installer). A key can be
+  lifetime or valid until a date, and can optionally be locked to one computer using the customer's machine code.
+- The app contains only the public half of the signing key, so it can check keys but nobody can make new ones from it.
+- The trial start is stored in two places and a clock set back ends the trial; editing the saved trial data ends it too.
+- Includes v2.11.20 automatic update checks and the removal of the built-in Groq key.
+- Existing installs that update to this version start their 15-day trial at the update. Give them a key before it ends.

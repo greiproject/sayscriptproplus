@@ -6,6 +6,7 @@ const { createServer } = require('./server');
 const googleDrive = require('./google-drive');
 const localSave = require('./local-save');
 const updater = require('./updater');
+const license = require('./license');
 
 // Let SayScript/Electron select the graphics device by default. The Transcribe tab can request
 // a high-performance or low-power adapter only when the user explicitly overrides the setting.
@@ -20,6 +21,14 @@ if (!app.requestSingleInstanceLock()) app.quit();
 let win, srv, projectPath = '', projectDirty = false, permitWindowClose = false, closePromptOpen = false;
 googleDrive.register(() => win);
 localSave.register(() => win);
+ipcMain.on('win:titlebar', (_e, c) => {   // page tells us its theme colours so the window buttons match the top bar
+  try {
+    if (!win || win.isDestroyed() || !c || typeof win.setTitleBarOverlay !== 'function') return;
+    const ok = v => typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test(v.trim());
+    if (ok(c.color) && ok(c.symbolColor)) win.setTitleBarOverlay({ color: c.color.trim(), symbolColor: c.symbolColor.trim(), height: 40 });
+  } catch {}
+});
+ipcMain.on('win:close', () => { if (win && !win.isDestroyed()) win.close(); });   // File > Exit (still asks about unsaved work)
 ipcMain.on('project:dirty', (_e, value) => { projectDirty = !!value; });
 let designPath = '';
 ipcMain.handle('project:save', async (_e, contents, opts) => {
@@ -66,12 +75,20 @@ async function licenceAccepted() {
 }
 
 app.whenReady().then(async () => {
-  updater.register(() => win, { isDirty: () => projectDirty, allowClose: () => { permitWindowClose = true; } });   // Help > Check for Updates
+  license.register(() => win);
+  updater.register(() => win, { isDirty: () => projectDirty, allowClose: () => { permitWindowClose = true; }, isLicensed: () => license.status(false).mode === 'licensed', openLicense: () => license.openWindow(false),   // Help > Check for Updates
+    extraHelp: [{ label: 'License...', click: () => license.openWindow(false) }, { type: 'separator' }] });
   if (!(await licenceAccepted())) { app.quit(); return; }
+  if (!(await license.gate())) { app.quit(); return; }   // 15-day trial or license key; opens the license window when the trial has ended
+  license.watch();
   const s = await createServer({ dataDir: path.join(app.getPath('userData'), 'data'), htmlPath: path.join(__dirname, 'SayScript.html') });
   srv = s.server;
+  // Frameless look: no native title bar and no native menu bar. The File / Help menus live inside the app window
+  // (top bar of SayScript.html); the OS minimise / maximise / close buttons are drawn over that bar (titleBarOverlay).
   win = new BrowserWindow({ width: 1280, height: 900, minWidth: 420, minHeight: 360, backgroundColor: '#1b1d20', title: 'SayScript Pro+',
+    titleBarStyle: 'hidden', titleBarOverlay: { color: '#25282c', symbolColor: '#e6e6e6', height: 40 }, autoHideMenuBar: true,
     icon: path.join(__dirname, 'sayscript.ico'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, backgroundThrottling: false } });
+  win.setMenuBarVisibility(false);
   win.loadURL(s.url);
   updater.startAutoCheck();
   win.on('close', e => {
@@ -88,5 +105,5 @@ app.whenReady().then(async () => {
   win.on('page-title-updated', e => e.preventDefault());
 });
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-app.on('window-all-closed', () => app.quit());
+app.on('window-all-closed', () => { if (win) app.quit(); });   // (before the main window exists, the license window closing must not quit)
 app.on('before-quit', () => { try { srv && srv.close(); } catch {} });

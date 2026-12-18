@@ -1,4 +1,4 @@
-SayScript Pro+ (Electron) - Build version 2.11.20
+SayScript Pro+ (Electron) - Build version 2.12.1
 =====================================================================
 SayScript Pro is a product of Grei Project. Terms of use: LICENSE.txt (shown in the installer, on first start, and in About).
 Questions or permissions: grei.project@gmail.com - +63 945 415 2186
@@ -12,6 +12,19 @@ GET THE INSTALLER (one time, needs internet)
   Option 2: upload this folder to a GitHub repository, open Actions >
             "Build Windows installer" > Run workflow, and download SayScript-Pro-Plus-Setup.
   Then run SayScript-Pro-Plus-Setup.exe on any Windows 10/11 PC (no other software needed).
+
+TRIAL AND LICENSE KEYS (version 2.12.0)
+  * SayScript runs fully for 15 days from its first start. When the days run out it asks for a license key.
+  * You make keys with SayScript-KeyMaker.html (open it in Chrome or Edge, fill in the customer, press "Create license key").
+    KEEP THAT FILE PRIVATE: it holds your signing key. It is not in the project folder or the installer. Never upload it to GitHub.
+  * Optional "Machine code": the customer opens Help > License... and copies the machine code to you. A key made with it works only on that PC.
+    Leave it empty and the key works on any PC (the customer could share it).
+  * Optional "Valid until": for yearly or monthly licenses. Leave it empty for a lifetime key.
+  * Updates (Help > Check for Updates and the automatic checks) work only on licensed copies. Trial and expired copies are asked for a key.
+  * The public half of the signing key is license-public.pem in this folder. It is safe to publish.
+  * Honest limits: this works offline, so a very determined person who edits the program files can remove the check, and a key cannot be
+    switched off remotely once given out. Keys with "Valid until" are the way to limit time. For a hard lock you would need an online
+    activation server.
 
 PUBLISH AN UPDATE (Help > Check for Updates)
   SayScript asks one web address whether a newer version exists. You set that address once, then publish each new version there.

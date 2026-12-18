@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path');
 let autoUpdater = null;
 try { ({ autoUpdater } = require('electron-updater')); } catch { autoUpdater = null; }
 
-let getWin = () => null, hooks = { isDirty: () => false, allowClose: () => {} };
+let getWin = () => null, hooks = { isDirty: () => false, allowClose: () => {}, isLicensed: () => true, openLicense: () => {} };
 let state = { state: 'idle', version: '', percent: 0, message: '' };
 let busy = false, prompting = false, manual = false, downloadedVersion = '', declinedVersion = '', wired = false;
 
@@ -29,7 +29,11 @@ function box(opts) { const w = getWin(); return dialog.showMessageBox(w && !w.is
 async function ask(opts) { prompting = true; try { return await ask(opts); } finally { prompting = false; } }
 function progress(p) { const w = getWin(); if (w && !w.isDestroyed()) w.setProgressBar(p); }
 
+// The File / Help menus now live inside the app window (SayScript.html), so there is no native menu bar.
 function buildMenu() {
+  Menu.setApplicationMenu(null);
+}
+function buildNativeMenuUnused() {   // kept for reference only (the old native menu)
   const ready = !!downloadedVersion;
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'File', submenu: [{ label: 'Exit', role: 'quit' }] },
@@ -38,6 +42,7 @@ function buildMenu() {
       { label: 'Restart to Install Version ' + downloadedVersion, visible: ready, click: () => restartNow() },
       { label: 'Check for updates automatically', type: 'checkbox', checked: autoCheckOn(), click: item => setAutoCheck(item.checked) },
       { type: 'separator' },
+      ...(hooks.extraHelp || []),
       { label: 'About SayScript Pro+', click: () => { const w = getWin(); if (w && !w.isDestroyed()) w.webContents.executeJavaScript("document.getElementById('about')&&document.getElementById('about').click()").catch(() => {}); } }
     ] }
   ]));
@@ -59,6 +64,7 @@ function wire() {
     if (!manual && declinedVersion === info.version) return;
     const r = await ask({ message: 'SayScript Pro+ ' + info.version + ' is available', detail: 'You have version ' + app.getVersion() + '. Download the update now? You can keep working while it downloads.', buttons: ['Download', 'Later'], defaultId: 0, cancelId: 1 });
     if (r.response !== 0) { declinedVersion = info.version; return; }
+    if (!hooks.isLicensed()) { busy = false; return; }
     busy = true; say({ state: 'downloading', percent: 0, message: 'Downloading version ' + info.version + '...' });
     autoUpdater.downloadUpdate().catch(fail);
   });
@@ -97,6 +103,11 @@ async function check(isManual) {
     if (manual) box({ message: 'Updates only work in the installed version', detail: 'Install SayScript-Pro-Plus-Setup.exe once. After that, Help > Check for Updates works.' });
     return;
   }
+  if (!hooks.isLicensed()) {                // updates are only for licensed copies (not during the trial or after it ends)
+    say({ state: 'unlicensed', message: 'Updates are available with a license key.' });
+    if (manual) { const r = await ask({ message: 'Updates need a license key', detail: 'Updates are included with a licensed copy of SayScript Pro+. Enter your license key to check for and install updates.', buttons: ['Enter license key', 'Close'], defaultId: 0, cancelId: 1 }); if (r.response === 0) hooks.openLicense(); }
+    return;
+  }
   const url = feedUrl();
   if (!url) {
     say({ state: 'error', message: 'No update address is set.' });
@@ -112,7 +123,10 @@ async function check(isManual) {
 function register(winGetter, h) {
   getWin = winGetter; hooks = Object.assign(hooks, h || {});
   ipcMain.handle('update:check', () => { check(true); return state; });
-  ipcMain.handle('update:state', () => Object.assign({ current: app.getVersion() }, state));
+  ipcMain.handle('update:state', () => Object.assign({ current: app.getVersion() }, state, { downloaded: downloadedVersion, busy }));
+  ipcMain.handle('update:get-auto', () => autoCheckOn());
+  ipcMain.handle('update:set-auto', (_e, v) => { setAutoCheck(!!v); return autoCheckOn(); });
+  ipcMain.handle('update:restart', () => { if (!hooks.isDirty || !hooks.isDirty()) restartNow(); return true; });
   buildMenu();
 }
 // Looks for updates by itself: a few seconds after SayScript starts, then again every 30 minutes while it stays open.
