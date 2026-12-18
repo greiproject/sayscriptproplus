@@ -1,0 +1,8 @@
+SayScript Pro+ v2.11.19
+
+Security: no built-in Groq key
+- The installer no longer contains a Groq API key (online-keys.json is empty). The old key was removed and must not be used.
+- To use the online Groq models, open the Transcribe tab, choose an "Online: Groq..." model and paste your own Groq API key
+  into the "API key" box under Accuracy. SayScript remembers it on that computer, and updates keep it.
+  Offline models need no key.
+- Installed copies that update to this version lose the old built-in key automatically.

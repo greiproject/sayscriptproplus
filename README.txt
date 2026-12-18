@@ -1,4 +1,4 @@
-SayScript Pro+ (Electron) - Build version 2.11.18
+SayScript Pro+ (Electron) - Build version 2.11.19
 =====================================================================
 SayScript Pro is a product of Grei Project. Terms of use: LICENSE.txt (shown in the installer, on first start, and in About).
 Questions or permissions: grei.project@gmail.com - +63 945 415 2186
