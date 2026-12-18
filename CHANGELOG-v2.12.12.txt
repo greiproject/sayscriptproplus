@@ -1,0 +1,5 @@
+SayScript Pro+ v2.12.12
+
+- Video Editor > Objects: the Colour picker is no longer half hidden behind the category list.
+- Video Editor > Objects: changing the colour is now instant. The shapes are recoloured in place instead of being rebuilt on every change.
+- Includes everything from v2.12.11.

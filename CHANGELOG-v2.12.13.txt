@@ -1,0 +1,5 @@
+SayScript Pro+ v2.12.13
+
+- Photo Studio: Templates is now a button. It opens a window that shows every template as a thumbnail in a grid. Click one to use it.
+- Photo Studio: the "No canvas open" screen now has a Templates button too. Picking a template there opens it as a new design in its own tab.
+- Includes everything from v2.12.12.

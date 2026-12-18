@@ -250,7 +250,11 @@
   #wsMedia .mpTabs button svg.ic { width:17px; height:17px; }
   #objGallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(54px,1fr)); gap:6px; margin:8px 0; }
   .objTile { display:grid; place-items:center; aspect-ratio:1; padding:5px; border:1px solid var(--line); border-radius:7px; background:#3a3f4a; cursor:pointer; } .objTile:hover,.objTile:focus-visible { border-color:var(--accent); outline:none; }
-  #objColor { width:38px; height:28px; padding:0; flex:none; } #objCat { flex:1; min-width:0; }
+  #wsMedia .mpBar[aria-label="Object colour"] { flex-wrap:nowrap; gap:8px; }
+  #wsMedia .mpBar[aria-label="Object colour"] > label { flex:none; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+  #ws #objColor { width:38px; min-width:38px; height:28px; padding:0; flex:none; cursor:pointer; } #ws #objCat { flex:1 1 auto; width:auto; min-width:0; }
+  #objGallery .objTile { color:inherit; }
+  #objGallery .objTile svg { width:100%; height:100%; pointer-events:none; display:block; }
   .objTile img { width:100%; height:100%; object-fit:contain; pointer-events:none; }
   #trGallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:6px; margin:8px 0; }
   .trTile { display:grid; gap:3px; justify-items:center; padding:4px; border:1px solid var(--line); border-radius:7px; background:var(--card); color:var(--text); font:inherit; font-size:.64rem; line-height:1.1; text-align:center; cursor:grab; user-select:none; touch-action:pan-y; min-width:0; }
@@ -602,10 +606,21 @@
   #peEmptyState { display:none; position:absolute; inset:0; z-index:3; align-items:center; justify-content:center; text-align:center; padding:24px; }
   #pe.peEmpty #peEmptyState { display:flex; }
   #pe.peEmpty #peCanvas { display:none; }
-  #pe.peEmpty .peRail, #pe.peEmpty .pePanel, #pe.peEmpty .peTop > *:not(#peNew):not(#peLoadProject):not(.sp) { opacity:.38; pointer-events:none; }
+  #pe.peEmpty .peRail, #pe.peEmpty .pePanel, #pe.peEmpty .peTop > *:not(#peNew):not(#peLoadProject):not(#peTemplate):not(.sp) { opacity:.38; pointer-events:none; }
   #peEmptyState .box { max-width:380px; display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--muted); font-size:.84rem; line-height:1.5; }
   #peEmptyState h3 { margin:0; color:var(--text); font-size:1.05rem; }
   #peEmptyState .row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px; }
+  #peTplDlg { position:fixed; inset:0; z-index:99999; background:#0009; display:none; align-items:center; justify-content:center; padding:20px; font:14px system-ui; }
+  #peTplDlg .card { width:min(940px,100%); max-height:min(86vh,760px); background:var(--card,#20242c); color:var(--text,#fff); border:1px solid var(--line,#555); border-radius:14px; padding:18px 18px 14px; box-shadow:0 18px 60px #0008; display:flex; flex-direction:column; gap:10px; }
+  #peTplDlg .hd { display:flex; align-items:center; gap:10px; } #peTplDlg h3 { margin:0; font-size:17px; flex:1; } #peTplDlg .sub { margin:0; font-size:.78rem; color:var(--muted); }
+  #peTplGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:12px; overflow-y:auto; padding:2px 4px 6px 2px; min-height:0; }
+  .peTplCard { display:flex; flex-direction:column; gap:6px; padding:8px; text-align:left; border:1px solid var(--line,#555); border-radius:10px; background:var(--bg,#16181d); color:inherit; cursor:pointer; font:inherit; }
+  .peTplCard:hover,.peTplCard:focus-visible { border-color:var(--accent,#4f8cff); outline:none; box-shadow:0 0 0 1px var(--accent,#4f8cff); }
+  .peTplCard .th { aspect-ratio:1; display:grid; place-items:center; background:#2b3039; border-radius:6px; overflow:hidden; }
+  .peTplCard .th canvas { max-width:100%; max-height:100%; display:block; }
+  .peTplCard .th i { width:22px; height:22px; border:3px solid #555c69; border-top-color:transparent; border-radius:50%; animation:peTplSpin .8s linear infinite; }
+  @keyframes peTplSpin { to { transform:rotate(360deg); } }
+  .peTplCard b { font-size:.82rem; font-weight:600; line-height:1.2; } .peTplCard span { font-size:.7rem; color:var(--muted); }
   #peNewDlg { position:fixed; inset:0; z-index:99999; background:#0009; display:none; align-items:center; justify-content:center; padding:20px; font:14px system-ui; }
   #peNewDlg .card { width:min(400px,100%); background:var(--card,#20242c); color:var(--text,#fff); border:1px solid var(--line,#555); border-radius:14px; padding:20px; box-shadow:0 18px 60px #0008; display:flex; flex-direction:column; gap:12px; }
   #peNewDlg h3 { margin:0; font-size:17px; } #peNewDlg label { display:flex; flex-direction:column; gap:4px; font-size:.78rem; color:var(--muted); }
@@ -917,7 +932,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
 <div id="app">
 <aside id="side">
   <h1>SayScript <em>Pro+</em></h1>
-  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.11</div>
+  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.13</div>
   <div id="licLine" style="display:none;padding:0 8px 8px;font-size:.72rem"><span id="licText"></span> <a href="#" id="licBtn" style="color:var(--accent)">Enter license key</a></div>
   <nav class="tabs" role="tablist" aria-label="Tools" aria-orientation="vertical">
     <button role="tab" data-tab="stt" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Transcribe</button>
@@ -964,7 +979,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
     <span class="vs"></span>
     <button type="button" id="peZout" class="peBtn" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8 11h6"/></svg></button><span id="peZoomTxt" style="min-width:44px;text-align:center;font-size:.8rem;color:var(--muted)">100%</span><button type="button" id="peZin" class="peBtn" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg></button><button type="button" id="peFit" class="peBtn" title="Fit to window" aria-label="Fit to window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <span class="vs"></span>
-    <select id="peTemplate" title="Start from a design template" aria-label="Design templates"><option value="">Templates…</option><option value="sale">Mega sale (square)</option><option value="quote">Quote card</option><option value="youtube">YouTube thumbnail</option><option value="story">Coming soon story</option><option value="event">Music festival poster</option><option value="birthday">Birthday greeting</option><option value="hiring">We are hiring</option><option value="menu">Food menu special</option><option value="podcast">Podcast cover</option><option value="fbcover">Facebook cover</option><option value="wedding">Save the date</option><option value="fitness">Fitness challenge story</option><option value="travel">Travel promo</option><option value="business">Business report banner</option><option value="launch">Product launch</option><option value="opening">Grand opening</option><option value="announce">Big news</option><option value="school">Class reminder</option><option value="church">Sunday invitation</option></select>
+    <button type="button" id="peTemplate" title="Browse design templates" aria-label="Design templates" aria-haspopup="dialog" style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Templates</button>
     <button type="button" id="peSaveProject" class="peBtn" title="Save project (editable Photo Studio file)" aria-label="Save project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg></button>
     <button type="button" id="peLoadProject" class="peBtn" title="Open design (editable Photo Studio project)" aria-label="Open design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7l-4 8zM3 18l4-8h15l-4 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-1z"/></svg></button>
     <button type="button" id="peToVideo" class="peBtn" title="Send this design to the Video Editor as a picture on the timeline" aria-label="To Video Editor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></button>
@@ -982,7 +997,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
     <input id="peFile" type="file" accept="image/*" multiple hidden><input id="peOpenFile" type="file" accept="image/*" multiple hidden>
   </div>
   <div id="peEmoji" hidden role="dialog" aria-label="Emoji"></div><div id="peGfx" hidden role="dialog" aria-label="Graphics"><div class="gfxBar"><input type="color" id="peGfxColor" value="#ff5a5f" title="Colour for the next graphic you add (emoji-style and photo-frame pictures keep their own colours)" aria-label="Graphic colour"><select id="peGfxCat" aria-label="Category"></select></div><div id="peGfxGrid" role="list"></div></div><div id="peShapesPop" class="peFly" hidden role="menu" aria-label="Shapes"><button type="button" id="peAddRect" title="Square" aria-label="Square"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/></svg></button><button type="button" id="peAddCircle" title="Circle" aria-label="Circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></button><button type="button" id="peAddTri" title="Triangle" aria-label="Triangle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/></svg></button><button type="button" id="peAddStar" title="Star" aria-label="Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button><button type="button" id="peAddLine" title="Line" aria-label="Line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button></div><div id="peMarqPop" class="peFly" hidden role="menu" aria-label="Marquee shape"><button type="button" data-ms="rect" title="Rectangle marquee" aria-label="Rectangle marquee"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" stroke-dasharray="3 2.5"/></svg></button><button type="button" data-ms="ellipse" title="Ellipse marquee" aria-label="Ellipse marquee"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="6" stroke-dasharray="3 2.5"/></svg></button><button type="button" data-ms="free" title="Freehand (lasso)" aria-label="Freehand lasso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14c-3-3 0-8 6-8s8 4 5 7-6 1-5 4" stroke-dasharray="3 2.5"/><circle cx="11" cy="19" r="1.3"/></svg></button></div>
-  <div class="peStageWrap"><div id="peTabs" role="tablist" aria-label="Open designs"></div><div class="peStage" id="peStage"><canvas id="peCanvas" width="1080" height="1080" aria-label="Design canvas"></canvas><div id="peEmptyState"><div class="box"><h3>No canvas open</h3><div>Create a new canvas with the size you want, or drag pictures onto the empty area above to open each one in its own tab at its full resolution.</div><div class="row"><button type="button" id="peEmptyNew" class="primary">New canvas…</button><button type="button" id="peEmptyOpen">Open pictures…</button></div></div></div></div></div>
+  <div class="peStageWrap"><div id="peTabs" role="tablist" aria-label="Open designs"></div><div class="peStage" id="peStage"><canvas id="peCanvas" width="1080" height="1080" aria-label="Design canvas"></canvas><div id="peEmptyState"><div class="box"><h3>No canvas open</h3><div>Create a new canvas with the size you want, start from a ready-made template, or drag pictures onto the empty area above to open each one in its own tab at its full resolution.</div><div class="row"><button type="button" id="peEmptyNew" class="primary">New canvas…</button><button type="button" id="peEmptyOpen">Open pictures…</button><button type="button" id="peEmptyTpl">Templates…</button></div></div></div></div></div>
   <div class="pePanel" id="pePanel">
     <div class="pePanelTabs" role="tablist" aria-label="Photo Studio side panel">
       <button type="button" class="pePanelTab active" id="pePropertiesTab" role="tab" aria-selected="true" aria-controls="pePropertiesPane" title="Properties" aria-label="Properties"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button>
@@ -1546,7 +1561,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
 </details>
 
 <details><summary>11. Photo Studio</summary>
-<p><b>Start</b>: click <b>New canvas&hellip;</b> and choose a size, or <b>Open pictures&hellip;</b> (you can also drag pictures onto the empty area). Each picture opens in its own tab at full size. <b>Templates&hellip;</b> gives ready-made designs (sale posts, quote cards, thumbnails, stories, invitations and more).</p>
+<p><b>Start</b>: click <b>New canvas&hellip;</b> and choose a size, or <b>Open pictures&hellip;</b> (you can also drag pictures onto the empty area). Each picture opens in its own tab at full size. <b>Templates</b> (also on the empty screen) opens a window with a thumbnail of every ready-made design (sale posts, quote cards, thumbnails, stories, invitations and more).</p>
 <p><b>Tools</b> (left side):</p>
 <ul>
 <li><b>Heading</b> and <b>Subtitle</b>: add text. Double-click text to edit it. The <b>T</b> tab has font, size, bold, italic, colours, outline and line gap.</li>
@@ -1612,7 +1627,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
   <dialog id="aboutBox" class="aboutDialog">
     <div class="aboutHead">
       <div class="aboutBrand">SayScript <span>Pro+</span></div>
-      <div class="aboutVersion">Build version 2.12.11</div>
+      <div class="aboutVersion">Build version 2.12.13</div>
     </div>
     <div class="aboutBody">
       <p class="aboutIntro">An all-in-one creative workspace for transcription, voice generation, video editing and graphic design.</p>
@@ -8941,15 +8956,81 @@ const TPL = (() => {
 
   return L;
 })();
+const TPL_LIST = [
+  ['sale','Mega sale (square)'],
+  ['quote','Quote card'],
+  ['youtube','YouTube thumbnail'],
+  ['story','Coming soon story'],
+  ['event','Music festival poster'],
+  ['birthday','Birthday greeting'],
+  ['hiring','We are hiring'],
+  ['menu','Food menu special'],
+  ['podcast','Podcast cover'],
+  ['fbcover','Facebook cover'],
+  ['wedding','Save the date'],
+  ['fitness','Fitness challenge story'],
+  ['travel','Travel promo'],
+  ['business','Business report banner'],
+  ['launch','Product launch'],
+  ['opening','Grand opening'],
+  ['announce','Big news'],
+  ['school','Class reminder'],
+  ['church','Sunday invitation']
+];
 async function templateDesign(kind) {
-  if (!kind) return;
-  if (!curTab) { g('peTemplate').value = ''; return; }
-  if (doc.objs.length && !await photoMayLeave('applying this template')) { g('peTemplate').value = ''; return; }
-  const build = TPL[kind]; if (!build) { g('peTemplate').value = ''; return; }
-  const t = build(); doc.w = t.w; doc.h = t.h; doc.bg = { ...t.bg }; doc.objs = t.objs; doc.boards = []; doc._ab = null; multi.clear(); pathSelection = null;
-  sel = null; sizeCanvas(); fitMode = true; panX = panY = 0; applyPan(); layout(); layers(); sync(); commit(); g('peTemplate').value = '';
+  const build = TPL[kind]; if (!build) return;
+  const label = (TPL_LIST.find(x => x[0] === kind) || [0, 'Template'])[1];
+  if (curTab && doc.objs.length && !await photoMayLeave('applying this template')) return;
+  const t = build();
+  if (!curTab) openInNewTab(blankDoc(t.w, t.h), label.slice(0, 40), true);   // no canvas open: the template becomes a new design in its own tab
+  doc.w = t.w; doc.h = t.h; doc.bg = { ...t.bg }; doc.objs = t.objs; doc.boards = []; doc._ab = null; multi.clear(); pathSelection = null;
+  sel = null; sizeCanvas(); fitMode = true; panX = panY = 0; applyPan(); layout(); layers(); sync(); commit(); renderTabs();
 }
-g('peTemplate').addEventListener('change',()=>templateDesign(g('peTemplate').value));
+// Template picker: a window with a grid of thumbnails. Thumbnails are drawn from the real template, a few at a time, and kept.
+const tplThumbs = {};
+function tplThumb(kind) {
+  if (tplThumbs[kind]) return tplThumbs[kind];
+  const t = TPL[kind](), W = 320, sc = Math.min(W / t.w, W / t.h), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(t.w * sc)); c.height = Math.max(1, Math.round(t.h * sc));
+  const keep = doc; doc = { w:t.w, h:t.h, bg:t.bg, objs:t.objs, boards:[] };
+  try { renderRegion(c.getContext('2d'), { x:0, y:0, w:t.w, h:t.h, bg:t.bg }, sc); } finally { doc = keep; }
+  c.setAttribute('role', 'img'); return (tplThumbs[kind] = { c, w:t.w, h:t.h });
+}
+function templatesDialog() {
+  let d = g('peTplDlg');
+  if (!d) {
+    d = document.createElement('div'); d.id = 'peTplDlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Templates');
+    d.innerHTML = '<div class="card"><div class="hd"><h3>Templates</h3><button type="button" id="peTplClose" aria-label="Close">✕</button></div><p class="sub" id="peTplSub"></p><div id="peTplGrid" role="list"></div></div>';
+    document.body.append(d);
+    const close = () => { d.style.display = 'none'; };
+    d.querySelector('#peTplClose').onclick = close;
+    d.addEventListener('mousedown', e => { if (e.target === d) close(); });
+    d.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });
+    const grid = d.querySelector('#peTplGrid');
+    for (const [k, label] of TPL_LIST) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'peTplCard'; b.dataset.k = k; b.setAttribute('role', 'listitem'); b.title = 'Use "' + label + '"';
+      b.innerHTML = '<div class="th"><i></i></div><b></b><span>&nbsp;</span>'; b.querySelector('b').textContent = label;
+      b.onclick = () => { close(); templateDesign(k); };
+      grid.append(b);
+    }
+    d.close = close;
+  }
+  d.querySelector('#peTplSub').textContent = curTab ? 'Click a template to put it on the current canvas (it replaces what is there).' : 'Click a template to open it as a new design.';
+  d.style.display = 'flex';
+  const cards = [...d.querySelectorAll('.peTplCard')]; let n = 0;
+  const next = () => {   // draw a few thumbnails per frame so the window opens at once
+    if (d.style.display === 'none') return;
+    for (let q = 0; q < 2 && n < cards.length; q++, n++) {
+      const card = cards[n]; if (card.dataset.done) continue;
+      try { const th = tplThumb(card.dataset.k), box = card.querySelector('.th'); box.textContent = ''; box.append(th.c.cloneNode ? cloneCanvas(th.c) : th.c); card.querySelector('span').textContent = th.w + ' × ' + th.h + ' px'; card.dataset.done = 1; } catch (e) { card.querySelector('.th').textContent = '—'; }
+    }
+    if (n < cards.length) setTimeout(next, 0);
+  };
+  setTimeout(next, 30); setTimeout(() => cards[0] && cards[0].focus(), 0);
+}
+function cloneCanvas(src) { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0); return c; }
+g('peTemplate').addEventListener('click', templatesDialog);
+on('peEmptyTpl', 'click', templatesDialog);
 async function saveDesign() {
   if (!curTab) return false;
   const assets={};
@@ -9840,22 +9921,29 @@ sizeCanvas(); layers(); sync(); updUndo(); commit();
   const color = () => $('objColor').value;
   const svgOf = (o, col) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o[3] || '0 0 100 100'}" width="${(o[3] || '').endsWith('60') ? 800 : 512}" height="${(o[3] || '').endsWith('60') ? 240 : 512}">${o[2].replace(/"C"/g, `"${col}"`)}</svg>`;
   const asUrl = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  // Tiles are inline SVG painted with currentColor, so changing the colour is one style change
+  // (no rebuilding ~150 images on every move of the colour picker).
   function draw() {
-    const g = $('objGallery'), cat = $('objCat').value, col = color(); g.textContent = '';
+    const g = $('objGallery'), cat = $('objCat').value; g.textContent = '';
+    g.style.color = color();
+    const frag = document.createDocumentFragment();
     OBJ.forEach(o => {
       if (cat !== 'All' && o[0] !== cat) return;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'objTile'; b.setAttribute('role', 'listitem'); b.title = o[1] + ' — click to add to the timeline'; b.setAttribute('aria-label', 'Add ' + o[1]);
-      const im = document.createElement('img'); im.alt = ''; im.src = asUrl(svgOf(o, col)); b.append(im);
+      b.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o[3] || '0 0 100 100'}" aria-hidden="true">${o[2].replace(/"C"/g, '"currentColor"')}</svg>`;
       b.onclick = async () => {
         const svg = svgOf(o, o[4] ? '#000' : color()), name = (o[0] === 'Emoji' ? 'Emoji ' : '') + o[1] + '.svg';
         let n = 1, nm = name; while (bin.some(i => i.name === nm)) nm = name.replace(/\.svg$/, ' (' + (++n) + ').svg');
         const made = await importMedia([new File([svg], nm, { type: 'image/svg+xml' })]);
         if (made.length) { mpTab('obj'); placeMedia(made, tNow); }
       };
-      g.append(b);
+      frag.append(b);
     });
+    g.append(frag);
   }
-  $('objCat').onchange = draw; $('objColor').oninput = draw; draw();
+  let colRaf = 0;
+  $('objColor').oninput = () => { if (colRaf) return; colRaf = requestAnimationFrame(() => { colRaf = 0; $('objGallery').style.color = color(); }); };
+  $('objCat').onchange = draw; draw();
   window.SAY_OBJECTS = { OBJ, svgOf, asUrl };   // Photo Studio's Graphics picker uses the same library
 })();
 </script>
