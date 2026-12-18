@@ -1,7 +1,8 @@
-SayScript Pro+ v2.12.2
+SayScript Pro+ v2.12.3
 
 - New look: no Windows title bar and no outside menu bar. File and Help now sit inside the app's top bar (drag it to move the window).
 - Help > Website & downloads opens the SayScript download page in your browser.
 - Help > Check for Updates now uses the GitHub releases address in update-config.json.
 - New app icon.
+- Fixed: "Update available" now asks to download and installs the update (the prompt used to fail silently).
 - Includes everything from v2.12.1.

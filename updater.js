@@ -26,7 +26,7 @@ function say(next) {
   buildMenu();
 }
 function box(opts) { const w = getWin(); return dialog.showMessageBox(w && !w.isDestroyed() ? w : undefined, Object.assign({ type: 'info', noLink: true, title: 'SayScript Pro+ updates' }, opts)); }
-async function ask(opts) { prompting = true; try { return await ask(opts); } finally { prompting = false; } }
+async function ask(opts) { prompting = true; try { return await box(opts); } finally { prompting = false; } }
 function progress(p) { const w = getWin(); if (w && !w.isDestroyed()) w.setProgressBar(p); }
 
 // The File / Help menus now live inside the app window (SayScript.html), so there is no native menu bar.
@@ -64,7 +64,7 @@ function wire() {
     if (!manual && declinedVersion === info.version) return;
     const r = await ask({ message: 'SayScript Pro+ ' + info.version + ' is available', detail: 'You have version ' + app.getVersion() + '. Download the update now? You can keep working while it downloads.', buttons: ['Download', 'Later'], defaultId: 0, cancelId: 1 });
     if (r.response !== 0) { declinedVersion = info.version; return; }
-    if (!hooks.isLicensed()) { busy = false; return; }
+    if (!hooks.isLicensed()) { busy = false; say({ state: 'unlicensed', message: 'Updates are available with a license key.' }); await box({ message: 'A license key is needed to download updates', detail: 'Enter your license key under Help > License...', buttons: ['OK'] }); return; }
     busy = true; say({ state: 'downloading', percent: 0, message: 'Downloading version ' + info.version + '...' });
     autoUpdater.downloadUpdate().catch(fail);
   });
