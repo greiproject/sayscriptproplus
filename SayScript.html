@@ -871,14 +871,14 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
   </div></div>
   <div id="topExport" class="topExport" hidden role="status" aria-live="polite"><span id="topExpText"></span><progress id="topExpBar" max="1"></progress><button type="button" id="topExpStop" title="Stop saving the video">Cancel</button></div>
   <div class="topGroup" id="helpMenuGroup" hidden><button class="topMenuBtn" id="helpMenuBtn" aria-expanded="false">Help ▾</button><div class="topDrop" role="menu">
-    <button type="button" id="menuCheckUpdates">Check for Updates…</button><button type="button" id="menuRestartUpdate" hidden>Restart to install update</button><button type="button" id="menuAutoUpdate" role="menuitemcheckbox" aria-checked="true">✓ Check for updates automatically</button><div class="divider"></div><button type="button" id="menuLicense">License…</button><button type="button" id="menuAbout">About SayScript Pro+</button>
+    <button type="button" id="menuCheckUpdates">Check for Updates…</button><button type="button" id="menuRestartUpdate" hidden>Restart to install update</button><button type="button" id="menuAutoUpdate" role="menuitemcheckbox" aria-checked="true">✓ Check for updates automatically</button><div class="divider"></div><button type="button" id="menuWebsite">Website &amp; downloads</button><button type="button" id="menuLicense">License…</button><button type="button" id="menuAbout">About SayScript Pro+</button>
   </div></div>
   <span class="menuSpacer"></span><span class="topHint">SayScript Pro+</span>
 </nav>
 <div id="app">
 <aside id="side">
   <h1>SayScript <em>Pro+</em></h1>
-  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.1</div>
+  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.2</div>
   <div id="licLine" style="display:none;padding:0 8px 8px;font-size:.72rem"><span id="licText"></span> <a href="#" id="licBtn" style="color:var(--accent)">Enter license key</a></div>
   <nav class="tabs" role="tablist" aria-label="Tools" aria-orientation="vertical">
     <button role="tab" data-tab="stt" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Transcribe</button>
@@ -1343,7 +1343,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
   <dialog id="aboutBox" class="aboutDialog">
     <div class="aboutHead">
       <div class="aboutBrand">SayScript <span>Pro+</span></div>
-      <div class="aboutVersion">Build version 2.12.1</div>
+      <div class="aboutVersion">Build version 2.12.2</div>
     </div>
     <div class="aboutBody">
       <p class="aboutIntro">An all-in-one creative workspace for transcription, voice generation, video editing and graphic design.</p>
@@ -6499,6 +6499,7 @@ for(const id of ['subRes','subFps','subAspect','subFit','subMode','subBox','subW
    $('menuAutoUpdate').onclick=async()=>{try{autoShow(await updateBridge.setAuto($('menuAutoUpdate').getAttribute('aria-checked')!=='true'));}catch{}};
  }
  if(window.licenseBridge) $('menuLicense').onclick=()=>{closeMenus();licenseBridge.open();}; else $('menuLicense').hidden=true;
+ $('menuWebsite').onclick=()=>{closeMenus();window.open('https://greiproject.github.io/sayscriptproplus/','_blank','noopener');};   // opens in the default browser
  $('menuAbout').onclick=()=>{closeMenus();$('about').click();};
  $('menuNew').onclick=()=>{closeMenus();if(currentTab==='pe')$('peNew').click();else $('projectNew').click();};
  $('menuNewTranscript').onclick=()=>{closeMenus();setTab('stt');newTranscription();};
