@@ -1,0 +1,74 @@
+SayScript Pro+ - Third-party notices
+===================================
+
+SayScript Pro+ is made by Grei Project (founded by James R.). It includes, downloads or calls the
+open-source components below. Each one stays under its own licence; those licences are not changed by
+SayScript's own licence (LICENSE.txt), which covers only SayScript's own code.
+
+DRAFT: this list was put together from the project's files, not from a legal review. Before you sell or
+publicly distribute the app, check each licence text and version yourself (or with a lawyer), and keep the
+"Where to get the source" links working.
+
+-----------------------------------------------------------------------------------------------
+A. Shipped inside the Windows installer
+-----------------------------------------------------------------------------------------------
+1. Electron (and Chromium, Node.js inside it)
+   Licence: MIT (Electron, Node.js); Chromium parts under BSD-style and other licences.
+   The installer includes the full list in the files "LICENSE.electron.txt" and "LICENSES.chromium.html"
+   next to the program. Keep those two files in the installed app.
+   Source: https://github.com/electron/electron
+
+2. FFmpeg, through the npm package "ffmpeg-static"
+   Licence: the ffmpeg-static package is GPL-3.0-or-later. The ffmpeg program it downloads is normally
+   built with GPL parts (for example the x264 and x265 video encoders), so the ffmpeg program is
+   distributed under the GNU General Public Licence.
+   What this means for you: if you give the installer to other people, the GPL asks you to (a) include the
+   GPL licence text, (b) say that ffmpeg is inside, and (c) offer the matching source code of that ffmpeg
+   build (a written offer or a link to the exact release). SayScript runs ffmpeg as a separate program
+   (it does not link it into its own code), which is the usual way to keep SayScript's own code under its
+   own licence, but confirm this with a lawyer.
+   Source: https://github.com/eugeneware/ffmpeg-static  and  https://ffmpeg.org/download.html
+   x264: https://www.videolan.org/developers/x264.html   x265: https://www.x265.org/
+   Patents: H.264 / H.265 / AAC encoders may be covered by patent pools. This matters when you sell the app.
+
+3. Build tools (not shipped to users): electron-builder (MIT).
+
+-----------------------------------------------------------------------------------------------
+B. Loaded or downloaded when the app is used (not inside the installer)
+-----------------------------------------------------------------------------------------------
+4. Transformers.js (@huggingface/transformers) - loaded from cdn.jsdelivr.net. Licence: Apache-2.0.
+   https://github.com/huggingface/transformers.js
+5. kokoro-js - loaded from cdn.jsdelivr.net. Licence: Apache-2.0.
+   https://github.com/hexgrad/kokoro
+6. lamejs (MP3 encoder) - loaded from cdn.jsdelivr.net / cdnjs. Licence: LGPL-3.0.
+   https://github.com/zhuker/lamejs   (LGPL: the library is loaded as a separate file and can be replaced.)
+7. ONNX Runtime Web (loaded by Transformers.js). Licence: MIT.
+   https://github.com/microsoft/onnxruntime
+8. yt-dlp - downloaded from GitHub on first use for the online-video feature. Licence: Unlicense (public domain).
+   https://github.com/yt-dlp/yt-dlp
+   Downloading videos can break the terms of service of some websites. Use it only where you have the right.
+
+-----------------------------------------------------------------------------------------------
+C. AI models downloaded from Hugging Face the first time they are needed
+-----------------------------------------------------------------------------------------------
+9.  Whisper (onnx-community/whisper-tiny, -base, -small, -large-v3-turbo) - based on OpenAI Whisper. Licence: MIT / Apache-2.0
+    as shown on each model page.   https://github.com/openai/whisper
+10. Kokoro 82M (onnx-community/Kokoro-82M-v1.0-ONNX) - text to speech. Licence: Apache-2.0.
+Translation into languages other than English was removed in v2.7.0 (it used the non-commercial NLLB-200 model).
+    Whisper's own "translate to English" remains.
+    Always open each model's page on huggingface.co and confirm its current licence.
+
+-----------------------------------------------------------------------------------------------
+D. Online services the app can call
+-----------------------------------------------------------------------------------------------
+12. Groq API (online transcription, api.groq.com). Use is under Groq's terms; a key is needed. Do not ship a key you do not
+    want others to use (online-keys.json is included in the installer).
+13. Hugging Face Hub (huggingface.co) for model files, jsDelivr / cdnjs for the libraries above.
+
+-----------------------------------------------------------------------------------------------
+E. Trademarks
+-----------------------------------------------------------------------------------------------
+Windows, NVIDIA, AMD, Intel, Apple, YouTube, OpenAI, Hugging Face and other names used in the app belong to their
+owners and are used only to describe what the app works with.
+
+If a licence above changes, or you add a library, update this file.

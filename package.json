@@ -1,0 +1,72 @@
+{
+  "name": "sayscript-pro-plus",
+  "productName": "SayScript Pro+",
+  "version": "2.11.18",
+  "description": "SayScript Pro+ - transcription, text-to-speech, video editing and Photo Studio.",
+  "author": "Grei Project",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "predist": "node scripts/sync-version.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.greiproject.sayscript.pro",
+    "productName": "SayScript Pro+",
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "online-keys.json",
+      "SayScript.html",
+      "sayscript.ico",
+      "LICENSE.txt",
+      "package.json",
+      "THIRD-PARTY-NOTICES.txt",
+      "google-drive.js",
+      "local-save.js",
+      "update-config.json",
+      "updater.js",
+      "google-oauth.json"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "win": {
+      "icon": "sayscript.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "license": "LICENSE.txt"
+    },
+    "artifactName": "SayScript-Pro-Plus-Setup.${ext}",
+    "copyright": "Copyright (c) 2026 Grei Project.",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://example.invalid/sayscript-updates"
+      }
+    ]
+  },
+  "copyright": "Copyright (c) 2026 Grei Project."
+}

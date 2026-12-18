@@ -1,0 +1,24 @@
+SayScript Pro+ v2.11.15
+
+Photo Studio: grouping objects, and opacity for shadows and effects
+
+Grouping
+- Select two or more objects (drag a box, Shift/Ctrl-click, or Ctrl+A) and press Group in the Arrange section, or Ctrl+G.
+  Ungroup with the Ungroup button or Ctrl+Shift+G.
+- Clicking, box-selecting or Shift/Ctrl-clicking any object in a group selects the whole group. It then has its own frame:
+  drag a corner handle to scale everything in proportion (Alt = from the centre; text size, strokes, shadows and pen paths scale too),
+  drag the round handle above it to rotate (Shift = 15 degree steps), drag inside to move.
+- With a group selected, the X / Y / Width / Height boxes edit the whole group, and the Align, Flip and Rotate 90 buttons act on the
+  group as one piece instead of on each object separately.
+- Double-click a group to work on a single object inside it (a text object opens for editing). Click outside the group or press Esc to leave it.
+  The Layers list always selects single layers; layers in a group show a coloured bar on the left (same colour = same group).
+- Opacity, Drop shadow, Glow, Layer stroke, Blend mode, Lock and Hide now apply to every object in the selection.
+- Duplicating (Ctrl+D, Alt+drag, copy / paste, duplicating an artboard) keeps groups together and gives the copies their own group.
+- Groups are saved in the project file (.saydesign) and are part of Undo / Redo. Older project files open as before.
+- Grouping again merges the selected objects into one new group (groups inside groups are not supported).
+
+Effects opacity
+- Blending & effects: Drop shadow, Outer glow and Layer stroke each have an Opacity slider (0 to 100 %).
+- Older designs look the same as before (a shadow without a chosen colour stays at 65 %). Picking a new shadow colour keeps its opacity.
+- Opacity is part of the project file, Undo / Redo and PNG / JPG / WEBP / PDF export.
+- Note: SVG export still does not include shadows or glows.

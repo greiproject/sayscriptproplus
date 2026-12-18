@@ -1,0 +1,63 @@
+SAYSCRIPT PRO+
+END USER LICENSE AGREEMENT AND LEGAL NOTICE
+Build version 2.11.18 (licence text 2.0)
+
+Copyright (c) 2026 Grei Project (founded by James R.). All rights reserved.
+
+PLEASE READ THIS CAREFULLY. BY INSTALLING OR USING THIS SOFTWARE YOU AGREE TO THESE TERMS. IF YOU DO NOT AGREE, DO NOT INSTALL OR USE THE SOFTWARE AND DELETE ALL COPIES.
+
+1. DEFINITIONS
+"Software" means SayScript Pro+, including its program files, installer, user interface, text, design, documentation and any updates supplied with it.
+"Licensor" means Grei Project, the owner and developer of the Software.
+"You" means the person or organisation that installs or uses the Software.
+
+2. LICENCE
+The Licensor grants You a limited, non-exclusive, non-transferable, non-sublicensable, revocable licence to install and use the Software on computers You own or control, for Your personal or business purposes.
+All rights not granted in this Agreement are reserved by the Licensor.
+
+3. WHAT YOU MAY NOT DO
+Without the Licensor's prior written permission, You must not:
+ a. copy, upload, sell, rent, lend, lease, publish or otherwise distribute the Software or its installer, in whole or in part, to anyone else;
+ b. offer the Software, or access to it, as a service to others, or use it for mass or automated use that goes beyond ordinary use;
+ c. reverse engineer, decompile, disassemble, modify, translate or create derivative works from the Software, except where the law clearly allows it despite this restriction;
+ d. remove, hide or change any copyright, licence or legal notice in the Software;
+ e. use the name SayScript, SayScript Pro+ or Grei Project, or any logo or branding of the Software, in a way that suggests You own it or that it is Your product;
+ f. use the Software to break any law or the rights of others.
+
+4. BREACH
+Use of the Software in a way not allowed by this Agreement is a breach of it and may also infringe the Licensor's copyright and other intellectual property rights. The Licensor reserves all rights and remedies available under the law, including the right to:
+ a. demand that the breach stops immediately and that all copies are deleted;
+ b. end this licence at once and without refund;
+ c. seek damages, injunctions and recovery of legal costs, and to take civil or criminal action where the law allows.
+
+5. OWNERSHIP
+The Software is licensed, not sold. The Licensor keeps all ownership of the Software and all intellectual property in it. Your own recordings, transcripts, subtitles, videos and other content stay Yours or their owners'; the Licensor does not claim them.
+
+6. YOUR CONTENT AND PRIVACY
+The Software processes files on Your own computer. Recordings are not uploaded to the Licensor. An internet connection is used only to download speech models, the video downloader and its updates, and online videos You choose to fetch. You are responsible for having the right to process any recording, and for any consent needed from the people in it.
+
+7. ONLINE VIDEO DOWNLOADS
+You must only download, transcribe or edit videos and audio that You have the right to use. You are solely responsible for following the terms of the websites You use and any copyright law. The Licensor is not responsible for content You choose to download or process.
+
+8. THIRD-PARTY COMPONENTS
+The Software uses third-party open-source and freely available components (for example Electron, FFmpeg, yt-dlp and speech models). They remain under their own licences. Nothing in this Agreement limits Your rights under those licences for those components alone.
+
+9. NO WARRANTY
+The Software is provided "AS IS" and "AS AVAILABLE", without any warranty of any kind, express or implied, including fitness for a particular purpose and accuracy of transcripts, translations or generated speech. Transcripts and translations may contain mistakes and must be checked by a person before they are relied on.
+
+10. LIMIT OF LIABILITY
+To the fullest extent the law allows, the Licensor is not liable for any indirect, incidental, special or consequential loss, loss of profit, data or business, arising from the use of or inability to use the Software. The total liability of the Licensor for any claim is limited to the amount You paid for the Software, if any.
+
+11. TERM AND TERMINATION
+This licence lasts until it is ended. It ends automatically if You breach this Agreement. The Licensor may also end it by written notice. When it ends, all use must stop and all copies must be deleted.
+
+12. CONTACT US
+For permission to use the Software outside this Agreement, to report suspected unauthorized copying, or for any question about these terms, please contact us:
+  Grei Project
+  Phone: +63 945 415 2186
+  Email: grei.project@gmail.com
+
+13. GENERAL
+This Agreement is the entire agreement about the Software. If any part is found unenforceable, the rest stays in force. A failure to enforce a right is not a waiver of it. This Agreement is governed by the laws of the Republic of the Philippines, and the courts of the Philippines have jurisdiction, unless the law requires otherwise.
+
+Unauthorized copying or distribution is prohibited.

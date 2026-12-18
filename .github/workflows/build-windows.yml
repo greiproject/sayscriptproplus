@@ -1,0 +1,33 @@
+name: Build Windows installer
+# Run it by hand (Actions > Run workflow) to just get the installer,
+# or push a tag such as v2.11.19 to also publish it as a GitHub Release (this is how updates go out).
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SayScript-Pro-Plus-Setup
+          path: |
+            dist/SayScript-Pro-Plus-Setup.exe
+            dist/SayScript-Pro-Plus-Setup.exe.blockmap
+            dist/latest.yml
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: |
+            dist/SayScript-Pro-Plus-Setup.exe
+            dist/SayScript-Pro-Plus-Setup.exe.blockmap
+            dist/latest.yml

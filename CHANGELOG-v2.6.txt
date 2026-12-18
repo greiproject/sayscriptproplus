@@ -1,0 +1,401 @@
+Version 2.11.5
+- Fixed Bézier Pen path editing so moving an anchor keeps its direction handles attached
+- Improved smooth anchor-handle editing by keeping opposite handles aligned while preserving their length
+- Fixed double-click path completion to avoid retaining a duplicate final anchor
+- Added Photoshop-style path-to-selection conversion with Ctrl+Enter
+- Added a visible marching-ants selection outline for closed paths
+- Added Escape handling to cancel an unfinished path and clear the temporary selection
+
+Version 2.11.4
+- Added a dedicated Layers tab above the Photo Studio properties panel
+- Added New Layer to create an empty editable text layer
+- Added Copy Layer and Delete Layer actions in the Layers tab
+- Added layer count, selected-layer status, visibility and lock controls
+- Kept the Properties and Layers panels separate for a cleaner editing workflow
+
+Version 2.11.3
+- Added Move / Select tool with V shortcut
+- Added Bézier Pen / Path tool with anchor points, direction handles, node editing and closed paths
+- Added Canva-compatible SVG export with vector text, shapes, paths and embedded image assets
+
+SayScript Pro v2.6.0
+
+Transcribe and GPU reliability updates:
+- Replaced "Automatic (browser decides)" with "Application decides (recommended)" in graphics-card selectors.
+- Removed Electron's forced high-performance GPU switch and the Windows registry preference that forced the dedicated GPU.
+- The app now leaves adapter selection automatic unless the user explicitly chooses Dedicated GPU or Integrated GPU.
+- Improved GPU-mode fallback: large Whisper models now try the processor if WebGPU initialization fails, rather than stopping immediately.
+- Hardened transcription timestamp handling for missing or malformed chunk timestamps.
+- Improved speech-worker startup error reporting.
+- Revoke the temporary speech-worker URL when a transcription finishes or is cancelled.
+
+Validation:
+- Inline JavaScript and the speech worker passed Node.js syntax checks.
+- main.js, preload.js and server.js passed Node.js syntax checks.
+
+Note: GPU availability and actual transcription performance still depend on the computer's graphics hardware, drivers, and WebGPU support. This source package has not been runtime-tested on the user's Windows device.
+
+v2.6.1 - garbled transcript fix:
+- Graphics-card mode now runs the Whisper decoder in fp32 instead of 4-bit (q4). The q4 decoder produced endless
+  repeated nonsense (e.g. "êmementêmement...") on Intel integrated graphics.
+- Added an output check: if a mode returns repeating or unreadable text, SayScript switches to the next mode
+  (processor) and re-transcribes that section automatically.
+
+v2.6.2 - tab fix:
+- The app no longer restores the last-used tab on startup, so it always opens on Transcribe and does not jump
+  to the Video Editor after a transcription (or any reload).
+
+v2.6.3 - bug-fix sweep:
+- Video Editor: loading a video crashed the timeline range code (script error), which left the In/Out range and
+  Export range controls out of step. Fixed.
+- Video Editor: the "Preview shape" dropdown was empty, so the shape could not be changed. Fixed, and it now stays
+  in step with the Aspect ratio setting in the Export menu.
+- Opening a saved project now also restores the Export menu choices (quality, aspect ratio, range).
+- Model downloads now include the fp32 decoder that graphics-card mode needs (older saved models are topped up
+  automatically); the 4-bit decoder is no longer downloaded for tiny/base/small.
+- The version shown in the app and README now matches the real version.
+
+v2.6.4:
+- Video Editor: subtitle effects no longer make the preview stutter. Per-frame work was cut (word lists, style and
+  highlight lookups are cached; "Word pop" no longer rebuilds the text every frame; finished Pop/Slide/Blur no
+  longer leave the text on a blur/transform layer; the clock follows the playing video so it cannot drift and
+  force seeks).
+- Video Editor: the timeline tools are now icon buttons (hover for the name).
+- Transcribe: the garbled-text check no longer treats repeating real phrases as broken (that sent healthy GPU runs
+  to the processor). When a graphics-card run does fail, the app now tries graphics card + processor (GPU encoder)
+  before the plain processor, and the status line says why it switched.
+
+v2.6.5:
+- Video Editor: keyframe diamonds on picture and audio clips can be dragged sideways to change their time
+  (all properties keyed at that moment move together, it sticks to the playhead, and Undo works). A plain click
+  still selects the clip and jumps to the keyframe.
+- Video Editor: the subtitle controls (subtitle text, colour & highlight, subtitle style) moved to their own
+  "Subtitles" tab in the Inspector. Selecting a subtitle opens that tab automatically.
+
+v2.6.6:
+- The installer's first page (LICENSE.txt) now shows the build version. A new step (scripts/sync-version.js, run
+  automatically by "npm run dist") copies the version from package.json into the installer text, README and the
+  in-app label, so they cannot drift apart again.
+- Fixed the build script message and the GitHub workflow, which still named an old installer file name; the
+  installer is SayScript-Pro-Setup.exe.
+
+v2.6.7 - export fix:
+- Saving a video failed ("Could not save the video ... colorchannelmixer ... Invalid argument") whenever a picture
+  clip had keyframes. A changing opacity is now drawn frame by frame, and animated size and picture adjustments
+  (brightness, contrast, saturation) are now re-evaluated every frame. Keyframed pictures export correctly.
+
+v2.6.8:
+- About: the Contact details now show Grei Project (+63 945 415 2186, grei.project@gmail.com). The contacts inside
+  the licence notices were not changed in that release.
+
+v2.6.9 - transcript full of ",," rows fix:
+- Transcribe: some graphics cards returned only commas (",,", ",,,,") with a timestamp, which slipped past the garbled-text
+  check (it ignored text with no letters). Output with no letters or digits, or that is mostly punctuation, is now treated
+  as a failed run, so SayScript switches to the next mode (graphics card + processor, then processor) and re-transcribes
+  that section automatically.
+- Transcribe: rows that contain no letters or digits are never added to the transcript, and leading ",," / repeated commas
+  are cleaned from real text (",, ma," becomes "ma,"). On the last mode nothing is thrown away except those junk rows.
+
+v2.6.10 - Best accuracy (large turbo) on the graphics card:
+- The large model's graphics-card mode used 4-bit files, which give broken text on Intel graphics (for example Core Ultra / Arc).
+  The v2.6.9 check now (correctly) rejected that text, but the processor fallback files were not saved on the computer and the
+  app could not fetch them, so the card could not be used at all. Fixed both parts.
+- Large model: the graphics card now uses half-precision (fp16) files first, then graphics card + processor, then fp16 + 4-bit,
+  then the processor. If the card has no fp16 support, the 4-bit mode is tried and then the processor.
+- Files a mode needs but that are not saved on the computer are now fetched from the internet instead of failing.
+- The model download for Best accuracy now also saves the fp16 and processor files (larger first download; an existing saved copy is
+  topped up automatically).
+- When a mode is skipped, the reason is now shown in the "Done on ..." message.
+
+v2.6.11 - Video Editor preview controls:
+- The controls under the preview (back to start, play/pause, fullscreen, text, keys, add a line, save .srt/.vtt/.txt) are now small
+  icon buttons with hover names, and the preview-shape menu, time and save buttons share one compact row with smaller text.
+
+v2.6.12 - the whole window now follows its size:
+- Text and spacing scale smoothly with the window width (small windows get slightly smaller text, large ones keep the normal size).
+- The side bar, the three Video Editor panels, the options column and the preview height now start at a size that fits the
+  window instead of a fixed size, and shrink or grow as you resize.
+- Pane sizes you dragged and saved are kept inside the window: if the window gets smaller, they are fitted automatically
+  (and come back when it grows again).
+- Extra breakpoints for medium, narrow and short windows (tighter padding, stacked panels, the footer note hidden on short
+  windows). Dialogs and the video preview never become taller or wider than the window.
+- The app window can now be made much smaller (minimum 420 x 360 instead of 900 x 600).
+
+v2.6.13 - Best accuracy on Intel graphics (Core Ultra):
+- On Intel graphics the large model no longer uses the 4-bit files (they gave nonsense such as "it." "m." "A."). Without fp16 support
+  the card now runs the full-precision encoder and the processor runs the decoder ("graphics card + processor"). The 4-bit mode is
+  only used on NVIDIA and AMD cards.
+- A mode that is broken but looks like text is now caught: if loud audio gives almost no letters twice in a row at the start, the app
+  switches to the next mode and redoes those parts.
+- Cards without fp16 now also download the full-precision encoder (about 2.5 GB, once).
+- The device line now starts with the computer's own processor name (for example Intel Core Ultra 5 125U) and says whether the card has
+  half precision. The graphics name in brackets comes from the app engine, which can show an older generation name (such as gen-12lp)
+  than the real chip.
+
+v2.6.14 - stuck loading and repeated words:
+- Removed the "graphics card + full-precision encoder" mode for the large model added in v2.6.13: its 2.5 GB encoder made the load hang.
+  A graphics card that reports no half precision (fp16) and is not NVIDIA/AMD now runs Best accuracy on the processor straight away,
+  and says why. Better (small) and the smaller models still use the graphics card.
+- Model files saved on the computer are no longer copied into the browser cache while loading (v2.6.10 had switched this on, which
+  could stall the load of the large files).
+- The status line now says which mode the model is loading on.
+- Repeated-word loops ("five, five, five, ..." for a whole window) are cut back to one copy, and a section that looped is
+  transcribed once more with a repeat penalty.
+- The extra full-precision-encoder download is no longer requested.
+
+v2.6.15 - timeline editing upgrade:
+- Timeline: the track names on the left are now icons (hover for the name). The icons column can still be dragged wider or narrower.
+- Timeline: drag the bottom edge of an icon to make that kind of track taller or shorter (double-click resets). Ctrl+Shift+mouse wheel changes all track heights.
+- Timeline: drag the bottom edge of the whole timeline to make the window taller or shorter. It scrolls when the tracks do not fit.
+- More tracks: pictures and audio can have several tracks. Use the Tracks buttons, drag a clip up/down to another track, or drag it above the top track to make a new one. A higher picture track is drawn on top.
+- Copy / cut / paste / duplicate: Ctrl+C, Ctrl+X, Ctrl+V (pastes at the playhead), Ctrl+D, plus Edit buttons. A pasted picture or audio clip that would land on another clip goes to a new track above.
+- Alt + drag a clip (or a selection) to copy it. Dragging a copy above the top track adds a new track for it.
+- Ctrl + mouse wheel zooms the timeline around the mouse. Alt + mouse wheel scrolls it left/right.
+- Ruler shows tenths of a second when zoomed in far.
+- Undo/redo and saved projects remember which track each clip is on.
+Note: video and subtitles stay on one track each (they cannot overlap). Not runtime-tested in the Windows app; tested in a headless browser.
+
+v2.6.15 (general edition):
+- The licence is no longer exclusive to one company: anyone may install and use SayScript Pro under LICENSE.txt.
+- Removed the company-specific green theme. The default theme is now Graphite; people who had the old theme selected are moved to Graphite.
+- About box, first-start licence window, README and installer text no longer name a single licensee.
+
+v2.6.16 - more video tracks:
+- Video clips can now be stacked on several video tracks. Use the new "Add a video track above" button in the Tracks group, drag a video clip up or down to another track, or drag it above the top video track to make a new one.
+- Alt + drag a video clip up above its track to copy it onto a new video track (the original stays where it was). Alt + drag also works for a copy on an existing track.
+- A clip on a higher video track is drawn on top of the video below it (and under pictures and subtitles). The viewer plays every active video track together, and the saved video does the same. Sound from a higher-track clip is mixed in unless the clip is muted.
+- The first (lowest) video track works as before: deleting there closes the gap and a dropped clip slides to the nearer free spot. Deleting a clip on a higher track only removes it. Clips on the same track still cannot overlap; on a higher track a clip that would overlap moves up to the next free track.
+- Split, copy, cut, paste and duplicate keep each video clip on its track. Undo/redo and saved projects remember the video tracks.
+- Higher video tracks use the same position, size, brightness and colour grading as the main video.
+Note: all video clips still come from the one opened video file. Export was tested with ffmpeg (overlay timing, black base, muted overlay, two upper tracks); the editor screen could not be run in a headless browser in this build.
+
+v2.6.17 - Cohere Transcribe 2 Nano (experimental):
+- New choice under Accuracy: "Cohere Transcribe 2 Nano (experimental, 14 languages)". It is Cohere's open 450M-parameter speech model (Apache 2.0) with word-level times; the app groups the words into subtitle-sized lines.
+- Languages: English, German, French, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Vietnamese, Chinese, Arabic, Japanese, Korean. Other spoken languages show a message asking you to pick one of these or a Whisper model.
+- Uses the 4-bit model files (about 0.5 GB), saved on first use like the other models. It runs on the graphics card when there is one and falls back to the processor by itself.
+- It needs a newer speech engine than Whisper does. That engine (Transformers.js 4.3.1) is loaded from the internet, only for this model; the Whisper models still use the engine they always did. The version is the COHERE_LIB line in SayScript.html.
+- Cohere cannot translate by itself, so "Translate to English" with this model uses the translation model, like the Best (large) option.
+Note: not tested with the real model. Checked with a stand-in engine (word grouping, language check, graphics-card fallback). The newest Transformers.js release I could find did not list support for this model type; if loading fails with an "engine does not support" message, update COHERE_LIB to a newer release.
+
+v2.6.18 - Cohere removed, online transcription added:
+- Removed the "Cohere Transcribe 2 Nano" choice and all of its code (the newer speech engine loader, word grouping, and the Cohere entries in the model downloader). Cohere is no longer downloaded or offered.
+- New group under Accuracy: "Online (no download, needs internet and a key)": Groq Whisper large v3 turbo, Groq Whisper large v3, and OpenAI Whisper. Nothing is downloaded; the audio is sent to the chosen service and the text comes back as timed subtitle lines.
+- A box for the service's API key appears when an online choice is selected. The key is kept on this computer only (in the app's own storage) and is used only to talk to that service. Groq offers a free key (console.groq.com); OpenAI is paid.
+- Long files are sent in pieces of up to 10 minutes, cut at a quiet moment, so each piece stays under the services' 25 MB limit. Silent pieces are skipped. Cancel works between pieces.
+- "Translate to English" works online (Groq uses the large v3 model for it). Other output languages need a model that runs on this computer.
+- The Processing selector is greyed out while an online choice is selected, since nothing runs on this device.
+- The requests go through the app's local helper (server.js, /api/online), so the browser's cross-site rules do not block them.
+Note: checked the helper with a stand-in service (request format, error messages, bad key / unknown service). Not tested against the real Groq or OpenAI servers, and the screen itself was not run in a real window.
+
+v2.6.19 - built-in API keys for online transcription:
+- Put your key(s) in online-keys.json (next to server.js; it is packed into the installer) and the online choices work with no key box to fill in. Format: {"groq": "gsk_...", "openai": "sk-..."}. Leave a service empty if unused.
+- Other places the app looks, in this order of priority: a key typed in the app, keys.json in the app's data folder (per user), online-keys.json, then the GROQ_API_KEY / OPENAI_API_KEY environment variables.
+- The page is only told whether a built-in key exists, never the key itself; the key is added by the local helper when it contacts the service.
+- Note: a key packed into the installer can be pulled out by anyone who has the installer. Use it only for copies you control, and set a spending/usage limit on the key.
+
+v2.6.20 - video keyframes, snapping, FPS, top progress bar:
+- Video Editor: video clips now have keyframes. Under Size, Left/right, Up/down and every colour control (brightness, contrast, saturation, midtones,
+  shadows, highlights, fade, temperature, tint, hue, split-tone amount, vignette, sharpen) there is a row with a diamond (set a keyframe at the playhead),
+  x (delete it), a reset button (remove all keyframes of that control) and an easing menu. Once a control has keyframes, moving it (or dragging the picture in
+  the viewer) at another time adds the next keyframe. Keyframe diamonds show on the video clip and can be dragged. They survive split, copy, trim and delete-ripple.
+  Not animated: the two split-tone colours. Clips on upper video tracks have their own keyframes too.
+- Saving: animated size and place are drawn frame by frame; an animated colour look is made by fading between the looks at the keyframes (a big hue swing is split into steps).
+- Timeline: new Snap button (key Q). Clips, subtitle blocks, groups, the playhead, In/Out flags and dropped media stick to other clips' edges, the playhead and whole
+  frames, with a yellow guide line. Turn it off to move freely. New Timeline FPS (24/25/30/50/60): arrow keys step one frame and the time shows the frame number.
+- Export video menu: new Frame rate (FPS) (same as the video, 24, 25, 30, 48, 50, 60, 23.976, 29.97, 59.94).
+- The saving progress bar now sits in the top bar right after the Export video menu (with Cancel), instead of inside the menu.
+- Online transcription: Groq key is built in (online-keys.json) so nothing is typed; the OpenAI Whisper choice was removed; the default Accuracy is now
+  Online: Groq Whisper large v3.
+Note: tested in headless Chromium and with ffmpeg on a test clip; not run on a Windows machine. Colour looks that change are an approximation made by fading between graded copies.
+
+
+v2.6.21:
+- Video Editor, left panel: now has tabs across the top. "Media" holds your pictures and audio; "Subtitles" holds the video drop box, transcript and subtitle list.
+- Media: Import takes many files at once, and "Folder..." imports a whole folder from the computer and keeps its sub-folders. Grid and list views.
+- Media: folders. New folder (named right away), rename (pencil button or right-click), delete (items move up one level), nested folders with a Library path
+  at the top. Drag items onto a folder tile or onto a name in the path to file them, or use the "Move to..." menu.
+- Media: multi-select. Click, Ctrl-click to add or remove, Shift-click for a range, Ctrl+A for all, Esc to clear. Drag the whole selection onto the
+  timeline (pictures follow each other on the Pictures track, audio on the Audio track, both from the drop point) or onto the viewer. Enter adds the selection at
+  the playhead; Delete removes it. "Add to timeline", "Move to..." and "Remove" buttons appear when something is selected.
+- Projects remember the folders and which folder each item is in.
+- Inspector: tabs are now Visual, Audio, Animate and Subtitles. Visual has the picture/video position, size, opacity and colour adjustments; Audio has volume, fades
+  and the video clip's own sound; Animate lists the keyframe tracks (the buttons beside each property still work). The right tab opens when you select a clip.
+Note: tested in headless Chromium (folders, selection, drag, project save/open); not run on a Windows machine.
+
+v2.6.22 - Text clips (separate from subtitles):
+- New clip type: Text. It has its own track (between Subtitles and Pictures), its own add / split / delete buttons (Text group), a "select all text" button and an
+  "add a text track" button. Press T to add one at the playhead. Subtitles are unchanged: still made from the transcript and styled together.
+- Each text clip has its own font, bold / italic, size, colour, outline, shadow, text box, letter spacing, size on screen, left/right, up/down, rotation, opacity and length
+  (Inspector > Visual). Several tracks work like picture tracks: a higher text track draws on top; drag a clip up or down, Alt+drag copies, copy / cut / paste / duplicate,
+  split, snapping, undo / redo, range and saved projects all work with text clips.
+- In the viewer: click text to select it, drag to place it (snaps to the centre lines, Alt turns that off), drag a corner to resize, drag the round handle to turn it
+  (snaps to 45 degrees), mouse wheel scales it, double-click puts the cursor in the Text box. Works on an empty black frame too (pictures and text can be dragged without a video).
+- Animate tab: In (fade, pop, zoom, bounce, slide up/down/left/right, typewriter, blur, spin), Out (fade, shrink, zoom out, slides, erase, blur, spin) and Loop (pulse, heartbeat,
+  float, shake, sway, blink, spin) with their own times / speed. Choosing one plays the clip. Splitting keeps the "in" on the first part and the "out" on the second.
+- Saving: one function (txtState) works out how a text clip looks at any moment; the viewer and the saved video both use it. A still text clip becomes one subtitle-engine line, an animated one
+  becomes one short line per frame. Text clips are always burned in (with "Add as a track" the subtitles are burned in too, and the note says so). Fonts used by text clips are copied for ffmpeg.
+- Text size is measured like the saved video (full line height), so the viewer and the saved file match. The subtitle file header now says ScaleBorderAndShadow: yes, so outlines, shadows and
+  boxes in the saved video have the same thickness as in the viewer (subtitle outlines in saved videos are therefore thicker than in 2.6.21, matching what the viewer always showed).
+- Keys: T = new text clip, N = new subtitle line typed on the picture (the old T button under the viewer).
+Not included: keyframes on text (use the animations), left / right alignment of multi-line text, text above subtitles is not possible (subtitles are drawn last), text always draws above pictures.
+Note: tested in headless Chromium and with ffmpeg / libass on a test clip (preview and saved frames compared); not run on a Windows machine.
+
+v2.6.22 - start over without closing the app:
+- Transcribe tab: new "New transcription" button (next to Transcribe) clears the loaded file, the player, the link box and the transcript, and stops a running job (asks first).
+- Transcribe tab: new "Clear text" button (with Copy / Save) removes only the transcript text and keeps the file loaded, so it can be transcribed again.
+- File menu: new "New transcription" item that does the same from any tab.
+- The same file can now be chosen again after clearing.
+
+v2.6.22 - faster local models (on-computer Whisper):
+- The model now stays loaded after a transcription, so the next one starts at once instead of loading it all again. It is released after 10 minutes of not being used, and Cancel or an error still stops and frees it.
+- The model starts loading in the background as soon as it is chosen (and again when a file is picked), and during Transcribe it loads while the audio is being read instead of after it.
+- Graphics card: its shaders are warmed up on one second of silence while the model loads, so the first real piece is not slowed down.
+- Fallback modes (for example the 4-bit graphics card mode) whose files are not saved are now kept in the browser cache and no longer downloaded again on every transcription.
+- Silence check is finer: a piece with only a click or a few quiet samples is skipped instead of costing a full pass.
+
+v2.6.22 - fixed window (no page scrolling):
+- The window no longer scrolls as a whole. The menu bar and the side bar stay in place, and the page area beside the side bar scrolls inside itself only when its content is taller than the window (windows wider than 760 px).
+- The Options panel and the side bar now fit exactly under the menu bar; before, their bottoms were pushed below the window by the menu bar.
+- Video Editor: the panels and the timeline now share the window height; the timeline scrolls inside itself when the tracks do not fit (windows wider than 900 px).
+- Narrow windows (phone-like widths) keep the normal scrolling page.
+
+v2.6.23 - several videos in one edit (Media tab):
+- Media tab: videos can now be imported next to pictures and audio (Import, Folder, or drag files onto the tab). Tiles show the first picture and the length. An .mp4/.webm that has sound only is kept as audio.
+- Drag a video tile (or use + / double-click / Enter / Add to timeline) to put it on the Video track as a clip with its own sound. Several selected videos land one after another. Drop one on a higher video track to lay it over the others;
+  on the base track a clip that would land on another clip slides to the nearer side. Clips from Media can be moved, trimmed (up to their own length), split, copied, muted, animated and graded like the main video's clips,
+  and "Sound from this clip" turns their sound into an audio clip.
+- You no longer need a main video: a project can be made of Media videos only (the picture size follows the first one). Dropping a video file on the editor opens it as the main video only when nothing is open yet;
+  otherwise it is added to Media and never replaces your edit. Opening a new main video still starts a fresh timeline (the other videos stay in Media).
+- Preview: each source video has its own player per track, and the next clip is made ready 2.5 seconds early so clips follow each other smoothly.
+- Saving: the saver takes every video used on the timeline (each sent once), cuts, sizes and mixes them like the main video; videos without sound give silence. The saved size/frame rate follow the main video, or else the first Media video.
+- Also: a video stored sideways (phone rotation) is now measured as shown, and an audio file that has no sound is skipped instead of stopping the save.
+- Removing a video from Media removes its clips; projects store Media videos (project files with videos are large).
+Note: tested with ffmpeg (sequence, overlay, keyframes, soft subtitles, silent video) and in a simulated browser; not run on a Windows machine.
+
+v2.6.24 - colour grading per clip:
+- Fix: changing colour sliders no longer changes every clip. The Video adjustments & color grading panel has an "Apply to" choice: "This clip only" (the default) or "All clips".
+- With "This clip only", the clip you selected (or the one under the playhead) gets a colour grade of its own the first time you move a slider, pick a look or a split-tone colour. Other clips keep theirs. Sliders show the values of the clip you select.
+- "All clips" changes the shared grade, used by every clip that has no grade of its own. Reset on a clip returns it to the shared grade.
+- Works for clips from Media too, is kept when splitting, copying, undoing and in saved projects, and is used when the video is saved.
+
+v2.6.25 - transitions between video clips:
+- Video clips on the base track can now have a transition into them. Select a clip, then Inspector > Visual > "Transition into this clip": choose an effect and how long it takes (0.1 - 3 seconds).
+  Effects: Crossfade, Dip to black, Dip to white, Wipe (left / right / up / down), Slide away (left / right / up / down), Circle open / close, Slit open / close (horizontal and vertical).
+- The transition plays over the first seconds of the clip, starting from the last picture of the clip right before it, so the clips keep their length and nothing else on the timeline moves.
+  The two clips must touch (clips snap together when you drag them); when there is a gap or no clip before, the clip just cuts in. A short yellow label on the clip shows that it has a transition.
+- Choosing an effect or a length plays the cut so you can see it. "Preview" plays it again, "Remove" goes back to a straight cut. Several selected clips can be changed at once.
+- Works with clips from Media, split / copy / undo / redo, saved projects, and when saving a part of the timeline (a transition is dropped if the saved part starts after the clip's own start). Sound is not changed (it still cuts).
+- Saving: uses ffmpeg's xfade for the first part of the clip; the length of the saved video is the same as without transitions.
+Not included: transitions between clips on higher video tracks, and between a clip and a gap (black).
+Note: the saver was tested end to end with every effect (length and frames checked); the preview was tested in headless Chromium (effects, timeline label, inspector). Not run on a Windows machine.
+
+v2.6.25 - audio effects and fades:
+- Audio clips: Inspector > Audio > "Audio effect": Bass boost, Treble boost, Voice clarity, Telephone, Muffled, Echo, Even out loud and quiet (compressor), Reduce background noise, Normalize loudness.
+  The first seven are heard in the preview (choosing one plays the clip); noise reduction and loudness normalizing are applied in the saved video only. One effect per clip.
+- Fades: the Fade in / Fade out boxes of audio clips are now heard in the preview too (before, only the saved video had them).
+- Video clips: new "Sound fade in / out" boxes (Inspector > Audio) fade the clip's own sound, in the preview and in the saved video. For effects on a video's sound, use "Detach audio to the audio track" first.
+- Splitting a video clip keeps the fade in on the first part and moves the fade out to the second. Projects, undo / redo and saving a part of the timeline keep effects and fades.
+Note: saver tested with every effect and with fades (sound level checked); preview tested in headless Chromium. Not run on a Windows machine.
+
+v2.6.26 - transition fixes (first clip, clip in / clip out, first play) and video opacity:
+- Fix: the first clip on the timeline (and a clip that comes after a gap) can now have a transition. It comes in from black. Before, it just cut in because there was no clip before it.
+- New: "Transition out of this clip (clip out)" (Inspector > Visual, under the transition in). The clip goes away to black over its last 0.1 - 3 seconds with any of the same effects. Works for the last clip on the timeline too.
+  A clip that follows right after a clip with a transition out comes in from black (and uses its own transition in from black, if it has one). A transition in and a transition out on the same clip never overlap: the out is made shorter on a short clip.
+  Splitting a clip keeps the transition in on the first part and moves the transition out to the second part. The yellow labels on the timeline show the transition in (left) and out (right).
+- Fix: the first time a transition was played it was often skipped (the picture of the clip before it was still being made, so it was only seen the second time). The pictures are now made ahead of time as soon as a clip with a transition is near the playhead or selected,
+  and Play / Preview waits a moment (2.5 s at most) for them, so the transition shows the very first time.
+- Fix: the transition did not show on the edge between clips when the new clip came from the Media tab (its picture was drawn on top of the effect). The effect now sits above the base track and under clips on higher tracks.
+- Fix: while the playhead stood still inside a clip out, or after a jump, the effect was not drawn until you played. It now draws as soon as the picture is ready.
+- Fix: the old picture in a transition now sits on a black frame like in the saved video, so letterbox bars and a clip that is smaller than the frame look the same in the preview and in the saved file.
+- Saving: a transition on a single clip or on the first / last clip is no longer skipped (before, a video with one clip was saved without any edit), and the length of the saved video does not change.
+- New: Opacity for video clips (Inspector > Visual > "Video picture in the viewer"). 0 - 100% per clip, double-click the slider for 100%. Use the diamond under it to animate it (fade in, fade out, ghost): set a keyframe, move the playhead, change the slider.
+  On the base track the clip fades into black; on a higher track it fades into the video below it. Works for clips from Media, with splitting, copying, undo / redo, saved projects and when saving a part of the timeline. Opacity keyframes show as diamonds on the clip like the other video keyframes.
+Not included: transitions on clips on higher video tracks (use opacity keyframes to fade them), and the sound of a transition (it still cuts; use Sound fade in / out on the clip).
+Note: the saver was tested end to end with ffmpeg (first clip in, last clip out, clips that touch, a clip out followed by a clip in, wipe / circle / slit / dip effects, a clip too short for both, static and animated opacity on the base track and on a higher track; colours and lengths checked).
+The preview was tested in headless Chromium (first clip, a Media clip, clip out, opacity slider and keyframes, split, first play). Not run on a Windows machine.
+
+Export presets and compression (next build):
+- New: Export video > "Preset (YouTube and others)". One choice fills in size, shape, compression, format and a top bitrate:
+  YouTube 1080p, YouTube 4K, YouTube Shorts / TikTok / Reels (9:16), Instagram feed (4:5), Facebook / X 1080p,
+  WhatsApp / Telegram (small), Discord / email (under 10 MB), Smallest file (H.265, 720p), High quality smaller file (H.265).
+  Changing any setting by hand turns the preset back to "Custom". The preset is saved with the project.
+- New: Compression level (Standard, High quality, Balanced, Small file, Smallest file). Standard is what the editor always did.
+  The compressed levels use the processor (x264), which makes much smaller files than a graphics card at the same look
+  (choose "Graphics card" under "Save with" to force it anyway for the H.264 levels).
+- New: Video format, H.264 (plays everywhere) or H.265 / HEVC (about 30% smaller; saved with the hvc1 tag so Macs and iPhones play it).
+  If this copy of ffmpeg has no H.265 encoder the app falls back to H.264 and says so.
+- New: Target file size in MB (optional). The video bitrate is worked out from the length of the saved part; the file lands close to it.
+- Saving a video with no edits used to be a plain copy; picking any compression option now re-encodes it so the file really gets smaller.
+- The finished message now shows the size of the saved file and the format.
+Tested: all levels, H.265, bitrate cap, target size and vertical 9:16 fill saved end to end with ffmpeg (1080p test clip 17.7 MB -> Balanced 10.2 MB,
+Small 6.7 MB, Balanced H.265 6.3 MB; SSIM against the source 0.996 Balanced, 0.993 Small), and the preset menu was exercised in headless Chromium.
+Not run on a Windows machine or with a graphics-card encoder.
+
+Video Editor tidy-up (next build):
+- Subtitles tab (beside Media): the big dashed "Drop a video here" box is now one compact row showing the video's name (click it, or drop a
+  video anywhere in the editor, to change it). Below it, two buttons: "From Transcribe" and "Open file...". The "Video: name" message that
+  repeated the file name is gone. Subtitle lines are tighter: play / start / end on one row (the times are no longer cut off), then the text
+  with its delete button beside it.
+- Timeline tools now follow the selection. Nothing selected: Add (picture, text, audio), Select (all / by kind) and Add a track.
+  Clips selected: Clear selection, Edit (copy, cut, paste, duplicate) and only the tools for the kinds selected (video, pictures, text, audio,
+  subtitles). Range play / clear show only once an In / Out range is set; "Range from selection" only while something is selected.
+  The tools sit on their own row of a fixed height, so the timeline does not move when the tools change.
+- Removed the uppercase labels (SNAP, PROJECT, SELECT, EDIT, TRACKS, RANGE, VIDEO, PICTURES, TEXT, AUDIO, SUBTITLES) and the texts
+  "Nothing selected", "Whole timeline" and "Unsaved changes". Hover any icon for its name (groups keep screen-reader names, and the
+  selection count is still announced to screen readers). Unsaved changes now show as a small dot on the Save button; errors still show as text.
+  The In / Out times show next to the Range tools only while a range is set.
+Tested in headless Chromium: all selection states (none, subtitle, video, select all), toolbar height unchanged between them, a 900 px wide window,
+and the export presets from the previous build. Not run on a Windows machine.
+
+v2.7.0 - timeline fits the window:
+- The Timeline panel now fills the height left in the window and the timeline inside it stretches to match (it follows window resizes). Dragging its bottom edge still works until the window is resized; double-click resets.
+- New log-scale Zoom slider, far wider range (a long project can now be zoomed far out instead of needing a scroll).
+- New Fit button (or the \ key) next to Zoom: shows the whole project inside the window and keeps it fitted as the window or clips change. Zooming by hand turns it off.
+- Ctrl+wheel and the + / - keys use the new zoom scale; the ruler adds 30 min / 1 h / 2 h steps.
+- Transitions moved out of the Inspector into their own tab (third icon tab, next to Media and Subtitles). It shows a gallery of all 17 effects: click one to add it to the selected video clips (Start / End switch), or drag it onto a video clip on the timeline (left half = start, right half = end). The length / preview / remove settings sit under the gallery.
+- The Media / Subtitles / Transitions tabs are now small icon buttons.
+- Fixed the empty strip that showed above the content when the left panel was scrolled.
+- The Inspector tabs are icon-only too (Properties, Audio, Animate, Subtitles; the old "Visual" tab is now called Properties), and the same empty strip above scrolled content is fixed there.
+- Faster saving: the compression levels High, Balanced and Small now use x264 preset fast (was medium) and Smallest uses medium (was slow); the graphics-card encoders use their balanced presets. Faster on the processor, with slightly larger files at the same quality number (not benchmarked on real footage).
+- Intel graphics (Core Ultra, Iris Xe, Arc): added the Windows hardware encoder (Media Foundation) as a fallback when Intel Quick Sync cannot start. The graphics-card check now uses a 720p test clip, and when no encoder works the Save panel says why.
+- Added THIRD-PARTY-NOTICES.txt (open-source components and licences; it is packed into the installer).
+- Removed the translation into other languages (it used the non-commercial NLLB-200 model). Transcription, text to speech and Whisper's own "Translate to English" are unchanged.
+
+v2.8.0 - Google sign-in and Google Drive auto-save:
+- New Google Drive panel on the Transcribe tab: sign in with a Google account (system browser, OAuth with PKCE on a loopback address).
+- Transcripts auto-save to a "SayScript Transcripts" folder on Drive when a transcription finishes.
+- Separate switches: "Auto-save to Google Drive" (on/off) and "Also save when I edit the text" (on/off). Edits are sent 2.5 s after
+  typing stops, or when the text box loses focus, and update the same Drive file instead of making copies.
+- "Save to Drive now" button and "Open in Drive" link; choose Google Doc, .txt, .srt or .vtt.
+- Only the drive.file permission is requested. The refresh token is encrypted with Electron safeStorage and revoked on sign-out.
+- A new, cleared or re-transcribed file starts a new Drive file. A file deleted or trashed on Drive is recreated on the next save.
+- New files: google-drive.js (main process), google-oauth.json (optional bundled client ID). preload.js exposes driveBridge.
+
+v2.9.0 - offline auto-save:
+- New local-save.js: auto-saves a copy of the transcript to a folder on this computer (finish + every edit, 1.2 s after typing stops).
+  Written through a temporary file and renamed, so a crash never leaves a half-written transcript. New transcripts never overwrite old files.
+- The folder can be any folder, including one synced by Google Drive for Desktop (cloud copy with no sign-in or client ID).
+- Google Drive uploads that fail for lack of internet are queued and retried when the connection returns (online event + every 30 s).
+  Being offline no longer looks like a sign-out. The local copy keeps saving meanwhile.
+
+
+
+SayScript Pro+ 2.11.1
+- Added Photo Studio freehand Pen tool with editable stroke layers
+- Added quick edge-connected background removal for plain/even backgrounds
+- Clarified Save project action and added Ctrl+S shortcut; .saydesign projects retain editable layers and embedded image assets
+- Fixed Emoji picker hidden-state CSS so the picker opens and closes correctly
+
+
+SayScript Pro+ 2.11.2
+- Refreshed the About panel with a clearer product overview and feature descriptions.
+- Reduced About panel typography and spacing for a more compact, readable layout.
+- Standardised the product name as SayScript Pro+ across the app and installer.
+- Renamed the Windows installer output to SayScript-Pro-Plus-Setup.exe.
+
+
+VERSION 2.11.8 - PHOTO STUDIO CANVAS ZOOM FIX
+  * Preserve exact canvas aspect ratio at every zoom level.
+  * Prevent CSS max-size constraints from squeezing the canvas.
+  * Use precise display dimensions while retaining original document pixel dimensions.
+  * Stabilize scroll positioning when zooming in and out.

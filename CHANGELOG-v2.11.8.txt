@@ -1,0 +1,36 @@
+SayScript Pro+ v2.11.8
+
+Photo Studio
+- New Layer now creates an empty transparent layer instead of an empty text object.
+- Added layer blend modes: Normal, Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn, Hard Light, Soft Light, Difference, Exclusion, Hue, Saturation, Color, Luminosity and Additive.
+- Expanded editable layer effects with drop shadow colour, blur and X/Y offsets, outer glow colour and size, and layer stroke for text, shapes and paths.
+- Layer effects and blend settings are stored with the editable project.
+
+Photo Studio fixes
+- Text can be typed directly on the canvas (new Heading/Subtitle is editable immediately; double-click text to edit; Esc or click away to finish). The side Text box still works and the Properties tab opens automatically.
+- Closing the app with an unsaved Photo Studio design now asks Save / Don't Save / Cancel, and Save writes a .saydesign file through a normal Save dialog.
+- Native confirm/alert pop-ups inside Photo Studio replaced with in-app dialogs (they could leave the window without keyboard focus in the desktop app).
+- The canvas is centred in the work area.
+- Opening a saved design no longer drops blank layers.
+- Hold Space (or the middle mouse button) and drag to move the canvas around the work area. The Fit button re-centres it.
+- New advanced photo adjustments (select a picture, Properties panel > Advanced colour): Curves (RGB + Red/Green/Blue, drag points), Color balance (shadows / midtones / highlights), Levels, Exposure, Temperature, Tint and Vibrance. They are saved in .saydesign files, support undo/redo, and are included in exports.
+- Path tool rewritten for control: live rubber-band preview, handles visible while drawing, a ring on the first point to close the shape, Backspace removes the last point. Existing paths: drag points and handles, click the line to add a point, double-click a point to switch corner/smooth, Delete removes the selected point, Alt-drag moves one handle on its own, and clicking another path selects it. Paths now resize correctly (the curve scales with the box), their selection box follows the edited curve, and they are only selected by clicking the line or fill. Added Close shape / Fill options, and path colour/width apply to the selected path.
+- Fixed: finishing a Bézier path no longer throws an error before it is saved to undo history.
+- Canvas zoom shortcuts: + / - (or Ctrl + + / Ctrl + -) zoom in/out, Ctrl+0 fits the canvas, Ctrl+1 shows 100%, Ctrl + mouse wheel zooms. They are ignored while typing in a text box.
+
+Photo Studio: snapping and quick duplicate
+- Objects now snap to each other while you drag: left / centre / right and top / middle / bottom of the moving object(s) line up with the same points of every other visible object, as well as the canvas edges and centre. Pink guide lines show what it locked onto. Works for a multiple selection too (the group snaps as one).
+- Alt + drag duplicates: the original stays put and a copy follows the mouse (also for a multiple selection). A plain Alt + click without moving makes no copy. The cursor shows a copy icon while Alt is held over an object.
+- Because Alt now means duplicate, hold Ctrl (Cmd on Mac) while dragging to turn snapping off for that move. The Snap option in Preferences still turns it off completely.
+- Keyboard shortcuts list (Keys button) updated with a Photo Studio section.
+
+Preferences: new Video Editor section
+- Snap clips on the timeline (same as the magnet button / Q key; the two stay in sync).
+- Snap to centre lines in the viewer (Alt while dragging still bypasses it).
+- Follow the playhead while playing (timeline scrolls to keep it in view).
+- Loop playback (restarts from the beginning when the timeline ends).
+- Show waveforms on audio clips (turn off to skip drawing/decoding on long projects).
+- New picture length (3 / 5 / 7 / 10 / 15 seconds).
+- Timeline frame rate (same as the timeline toolbar setting).
+- Export quality and export format defaults, applied when the app opens (the Export menu can still be changed per video).
+- "Restore defaults" resets these too. The Preferences window now scrolls on small screens.

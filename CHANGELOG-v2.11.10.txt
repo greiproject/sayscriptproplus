@@ -1,0 +1,8 @@
+SayScript Pro+ v2.11.10
+
+Photo Studio: design tabs
+- Several designs can be open at once. Tabs sit above the canvas; click one to switch, + to start a new design in a new tab, x (or middle-click) to close, double-click a tab to rename it.
+- Every tab keeps its own canvas size, layers, selection, zoom and undo / redo history.
+- A dot on a tab means it has unsaved changes. Closing a tab with changes asks Save / Don't Save / Cancel; closing the app offers to save every changed tab.
+- New design, Open design and Open photo now open in a new tab instead of replacing what you are working on (an empty untouched tab is reused). Templates still apply to the current tab.
+- Opening a design no longer disturbs the pictures in your other tabs.

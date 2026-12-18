@@ -1,0 +1,5 @@
+SayScript Pro+ v2.11.17
+
+Photo Studio: Brush cursor fix
+- The Brush tool now keeps its crosshair cursor while the mouse moves over the canvas. Before, it switched to the Move tool's cursors
+  (arrow over empty space, four-way arrow over objects) after the first mouse movement, before and after drawing a stroke.

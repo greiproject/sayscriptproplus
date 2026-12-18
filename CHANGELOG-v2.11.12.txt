@@ -1,0 +1,25 @@
+SayScript Pro+ v2.11.12
+
+Video Editor: animate text position (and size, rotation, opacity)
+- Text clips now have keyframes. Select a text clip, open the Animate tab, "Move & animate".
+- Move the playhead to where the move starts, drag the text there in the viewer, press the diamond. Move the playhead later and drag the text to where it should end: a keyframe is added by itself.
+- Choose what to animate: Position (left/right + up/down), Size, Rotation or Opacity. Easing (linear, ease in, ease out, ease in-out), previous / next keyframe, remove keyframe and clear animation are included.
+- Diamonds show on the text clip on the timeline; drag one sideways to change its time.
+- Works together with the In / Out / Loop animations, with Split (keyframes are divided correctly), copy / paste and trimming.
+- Saved videos match the preview (keyframes are baked into the burned-in text, frame by frame).
+
+Video Editor: Objects tab (ready-made icons and objects)
+- New star tab in the Media panel with 84 ready-made objects: shapes, arrows, symbols (check, play, bell, pin...), frames and callouts (lower third, banner, speech bubbles, price tag, Subscribe / LIVE / NEW buttons) and 28 emoji.
+- Click one to add it to the timeline at the playhead as a normal picture clip (it also appears in Media). Pick a colour first for shapes and symbols; emoji and the Subscribe / LIVE / NEW buttons keep their own colours.
+- Because they are picture clips, they can be moved, resized, rotated, faded and animated with keyframes like any other picture.
+
+Photo Studio: Graphics (ready-made graphics in the tool rail)
+- New Graphics button under Emoji. It opens a picker with 78 ready-made graphics: shapes, arrows, symbols, badges (SALE, 50% OFF, NEW, HOT, FREE, numbered circles, tick, best seller ribbon, star rating), dividers (dotted, dashed, double, zigzag, star), photo frames (polaroid, borders, tape), banners, speech bubbles and more.
+- Pick a colour first, filter by category, then click a graphic to add it to the design as a normal picture layer: move, resize, rotate, change opacity, add shadow or glow, reorder.
+- Press + to make a canvas first (a note reminds you if there is none).
+- The same library, now 106 items in total, is also in the Video Editor's Objects tab, which gained the new Badges, Dividers and Photo frames categories.
+
+Photo Studio: move the marquee selection
+- With the Marquee tool, drag inside an existing selection (rectangle, ellipse or freehand) to move it. Hold Shift to keep the move level (straight across or straight up and down). The cursor turns into a move arrow when you are over the selection.
+- Arrow keys nudge the selection by 1 px, Shift + arrow by 10 px.
+- Dragging outside the selection still draws a new one. Erase, Invert and Feather work on the selection where you moved it.

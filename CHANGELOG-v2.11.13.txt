@@ -1,0 +1,18 @@
+SayScript Pro+ v2.11.13
+
+Video Editor: keyframes now work like After Effects
+- Every animatable property has a stopwatch. Click it to start animating: it sets the first keyframe at the playhead. From then on, any change you make at another time (typing a number, moving a slider, dragging the picture / text in the viewer) adds a keyframe by itself. Click the stopwatch again to remove all of that property's keyframes; it keeps the value it has at the playhead.
+- Next to each stopwatch: previous keyframe, a diamond that sets or removes a keyframe at the playhead (removing the last one turns the stopwatch off), and next keyframe.
+- Position is one property: changing X or Y at a new time keys both.
+- Works the same for text clips, picture clips and video clips (video: Position, Scale, Opacity and every colour / grade control).
+- Animate tab (or press U): shows only the animated properties of the selected clip, each with its keyframes on a strip that matches the clip length and a red playhead line. Click a diamond to select it (Shift adds more), drag to move it in time (it sticks to the playhead), click the strip to move the playhead. The Animate tab is now also available for video clips.
+- Interpolation like After Effects: Linear, Ease in (slow down as it arrives), Ease out (start slowly), Easy Ease (F9, both) and Bezier (text and pictures) for the selected keyframes. Time and curve values of one selected keyframe can be typed.
+- New keys: U (show animated properties / back), J and K (previous / next keyframe), F9 (Easy Ease), Delete (remove the selected keyframes while the Animate panel is in use). All are listed under Keys.
+
+Video Editor: tidy Inspector
+- Properties are grouped into collapsible sections in one consistent layout: Text clips (Text, Transform, Appearance, Timing), Picture clips (Transform, Colour, Timing & layout), Video clips (Transform, then Look, Light, Colour, Colour grade and Finish).
+- Each property is one row: name, keyframe buttons, then its control, so nothing jumps around and everything lines up even in a narrow Inspector.
+- The old extra "Animate" boxes with a property drop-down and the small diamond / x / easing rows under every control are replaced by the stopwatch rows.
+
+Fixed
+- Dragging, resizing or using the mouse wheel on a picture clip in the viewer changed its plain value even when that property was animated, so nothing seemed to happen. It now sets a keyframe at the playhead, like text and video already did.

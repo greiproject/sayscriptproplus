@@ -1,0 +1,11 @@
+SayScript Pro+ v2.11.18
+
+New: in-app updates
+- New menu bar with Help > Check for Updates... SayScript also checks by itself a few seconds after it starts
+  (turn that off under Help > Check for updates automatically).
+- When a newer version exists you choose Download or Later. The download runs in the background (progress shows on the taskbar icon).
+  When it finishes choose Restart now, or Later: it installs by itself the next time you close SayScript.
+- If you have unsaved changes, SayScript never restarts on its own. Save first, then use Help > Restart to Install Version X.
+- About now has a "Check for updates" button with the current status.
+- The update address is the "url" in update-config.json (see README.txt, "PUBLISH AN UPDATE").
+- Updates work in the installed app only (not in "Run Without Installing"). Install this version by hand once; every later version can update itself.

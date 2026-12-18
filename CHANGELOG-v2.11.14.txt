@@ -1,0 +1,27 @@
+SayScript Pro+ v2.11.14
+
+Photo Studio: artboards and Save as PDF
+- One canvas can now hold several artboards (pages) side by side. Open the Properties tab and use the new Artboards section: pick a size (or "Same size as the selected artboard") and press "+ Add artboard". The first time, the plain canvas you were working on becomes "Artboard 1" and a grey pasteboard appears around it.
+- Each artboard has a name label above it on the canvas. Click the label to select the artboard, drag the label to move the artboard together with everything on it.
+- The Artboards list shows every page in order. Click to select, double-click to zoom the view to it. For the selected artboard you can rename it, type its X / Y / Width / Height, move it earlier or later in the page order, duplicate it with everything on it, or delete it with everything on it. Deleting the last artboard goes back to a plain canvas and keeps what was on it.
+- An object belongs to the artboard its centre sits on. New text, shapes, emoji and pictures are placed on the selected artboard, Align and snapping guides use the artboard edges, and selecting an object selects its artboard.
+- The Background section and the size boxes at the top now edit the selected artboard (each artboard has its own background).
+- Save as PDF: "Save as PDF" in the Artboards section (or PDF in the file type list next to Export) makes one PDF with one page per artboard, in the list order. A design without artboards saves as a one-page PDF. Pages are drawn at the chosen export size (1x, 2x, 3x) and stored as JPEG using the quality slider; quality 100 keeps the pages lossless. "PDF page size" sets how big each page is on paper: 96 dpi (screen), 72, 150 or 300 dpi (for example a 1240 x 1754 artboard at 150 dpi is an A4 page).
+- PNG, JPG, WEBP and SVG export now save the selected artboard (not the grey pasteboard). "To Video Editor" also sends the selected artboard.
+- Artboards are saved in the project file (.saydesign) and are part of Undo / Redo. Older project files open as before.
+- Limits: the whole canvas can be up to 8000 x 8000 px; a message tells you when there is no room for another artboard.
+
+Photo Studio: Bezier Pen / Path tool works like Photoshop's Direct Selection while Ctrl is held
+- Hold Ctrl (Cmd on Mac) with the Path tool: click any anchor to select it and drag it to move it. This works on the path you are drawing right now (Ctrl-click never adds a point) and on finished paths, including paths that were not selected.
+- Shift + Ctrl-click adds or removes anchors; selected anchors are filled blue and all of them move together when you drag one. Hold Shift while dragging to keep a straight line.
+- Ctrl-drag over empty space draws a selection box and selects every anchor inside it (a Ctrl-click on empty space deselects).
+- Ctrl-drag on a curve reshapes it by moving its two handles (the point you grab follows the pointer); smooth anchors stay smooth.
+- Ctrl-drag a handle moves just that handle (Alt = move it alone). Delete removes all selected anchors. The cursor changes over anchors while Ctrl is held.
+
+Follow-up changes
+- Artboard buttons (Add, Zoom, Save as PDF) are icons.
+- Keyframe easing buttons light up for the current easing and give press feedback.
+- Video editor "new project" uses the same Unsaved project prompt as Photo Studio.
+- Every font installed on the computer now appears in the Subtitle, Text clip and Photo Studio font lists
+  ("Installed on this computer"). Newly installed fonts show up when you return to the app. Burned-in text
+  uses the real font files for any of them.

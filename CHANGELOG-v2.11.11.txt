@@ -1,0 +1,19 @@
+SayScript Pro+ v2.11.11
+
+Photo Studio: no canvas until you make one
+- Photo Studio now opens with no canvas. Press + (New canvas) and choose a preset or type a width and height, then Create.
+- Closing the last tab returns to the empty screen instead of creating a blank design.
+- Drag pictures onto the empty area above the canvas (the tab bar) and each one opens in its own tab, with the canvas set to that picture's exact pixel size (up to 8000 px; larger pictures are scaled down to fit).
+- You can also drop pictures onto the empty screen, or use "Open pictures..." there. Dropping onto the canvas itself still adds the picture as a layer.
+
+Photo Studio: tidier toolbars
+- Top bar buttons are now icons (Set, Save project, Open design, To Video Editor, Export); hover for the name.
+- All shape tools are one "Shapes" button that opens a small picker (square, circle, triangle, star, line).
+- Marquee is one button; click it again to pick rectangle, ellipse or freehand lasso.
+
+Photo Studio: resize from the centre
+- Hold Alt while dragging a resize handle to resize from the centre (both sides at once). Alt+Shift does the same and keeps the proportions, like Photoshop.
+
+Photo Studio: 19 ready-to-use templates
+- The Templates menu now has 19 full designs with real content: Mega sale, Quote card, YouTube thumbnail, Coming soon story, Music festival poster, Birthday, We are hiring, Food menu, Podcast cover, Facebook cover, Save the date, Fitness challenge, Travel promo, Business report banner, Product launch, Grand opening, Big news, Class reminder, Sunday invitation.
+- Every part is an editable shape, text or emoji; click anything to change the words, colours or sizes.

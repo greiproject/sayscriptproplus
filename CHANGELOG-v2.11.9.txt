@@ -1,0 +1,10 @@
+SayScript Pro+ v2.11.9
+
+Photo Studio
+- Layers can be moved up and down. In the Layers tab every layer has up / down arrows (top of the list = in front), and you can also drag a layer to a new place in the list; a line shows where it will land.
+- The Emoji tool works again: its picker was being cut off by the narrow tool bar, so nothing appeared. It now opens beside the Emoji button and has more emoji (scrolls).
+- Double-click an object on the canvas to edit it: text opens for typing, shapes and pictures open their Properties.
+- Shapes can have a gradient fill (Shape > Fill type: Gradient linear / radial). Every colour in the gradient has its own opacity slider (left = see-through), and you can add as many colours as you like: click the gradient bar, drag the dots to move colours, use the Position box, Add colour, Reverse, and the Angle slider (linear). Gradients are saved in .saydesign files, work with undo / redo and are exported to PNG, JPG, WEBP and SVG (with per-colour opacity).
+
+Video Editor
+- Double-click a clip on the timeline to edit it: a subtitle clip starts editing its words, a text clip jumps to its Text box, and picture / video / audio clips open their Inspector tab. Dragging, trimming and Alt-copy work as before.

@@ -1,0 +1,9 @@
+SayScript Pro+ v2.11.16
+
+Photo Studio: Text tab
+- The side panel now has three tabs: Properties, Text (the "T" tab) and Layers.
+- All text settings moved from Properties to the Text tab: the words, font, size, bold / italic, alignment, text colour,
+  outline colour and width, and line gap. Properties is shorter and easier to scan.
+- The Text tab opens by itself when you add a heading, subtitle or other text, double-click a text object, or double-click a text layer in the list.
+- When no text object is selected the Text tab shows a short hint instead of empty settings.
+- Shadow, glow, layer stroke, opacity, arrange and group controls stay in Properties and work on text as before.
