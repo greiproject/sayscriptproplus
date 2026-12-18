@@ -1,0 +1,4 @@
+SayScript Pro+ v2.12.11
+
+- The "Request a key" button in Transcribe now opens the "Ask the developer" form (the same one as Help > Q&A > Ask the developer). Its message box is already filled with a key request, which the user can edit.
+- Includes everything from v2.12.10.

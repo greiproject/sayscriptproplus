@@ -917,7 +917,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
 <div id="app">
 <aside id="side">
   <h1>SayScript <em>Pro+</em></h1>
-  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.10</div>
+  <div id="buildVer" style="padding:0 8px 8px;font-size:.72rem;opacity:.65" title="SayScript Pro+ build version">Build version 2.12.11</div>
   <div id="licLine" style="display:none;padding:0 8px 8px;font-size:.72rem"><span id="licText"></span> <a href="#" id="licBtn" style="color:var(--accent)">Enter license key</a></div>
   <nav class="tabs" role="tablist" aria-label="Tools" aria-orientation="vertical">
     <button role="tab" data-tab="stt" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Transcribe</button>
@@ -1612,7 +1612,7 @@ html.desktop #helpMenuGroup .topDrop{min-width:260px;width:max-content;max-width
   <dialog id="aboutBox" class="aboutDialog">
     <div class="aboutHead">
       <div class="aboutBrand">SayScript <span>Pro+</span></div>
-      <div class="aboutVersion">Build version 2.12.10</div>
+      <div class="aboutVersion">Build version 2.12.11</div>
     </div>
     <div class="aboutBody">
       <p class="aboutIntro">An all-in-one creative workspace for transcription, voice generation, video editing and graphic design.</p>
@@ -2267,7 +2267,10 @@ function openRequest(type) {
   $('reqStatus').textContent = ''; $('reqStatus').dataset.kind = ''; $('reqSend').disabled = false;
   $('reqBox').showModal(); $('reqName').focus();
 }
-$('keyAskBtn').onclick = () => openRequest('key');
+$('keyAskBtn').onclick = () => {   // same form as Help > Q&A > Ask the developer, with the request already written in
+  openRequest('question');
+  if (!$('reqMsg').value.trim()) $('reqMsg').value = 'Hello, I would like to request a key for SayScript Pro+.';
+};
 $('reqCancel').onclick = () => $('reqBox').close();
 function reqMailFallback(d) {   // no direct sending available: open the user's own email app with the same details
   const ver = (document.querySelector('.aboutVersion') || {}).textContent || '';
