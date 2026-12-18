@@ -57,7 +57,6 @@
         Download for Windows
       </a>
       <div class="meta">Version <span id="ver">2.12.1</span> &middot; Windows 10 / 11 (64-bit) &middot; Free 15-day trial</div>
-      <div class="meta">Download not starting? <a target="_blank" rel="noopener" href="https://github.com/greiproject/sayscriptproplus/releases/latest">Open the releases page</a></div>
     </div>
   </header>
 
@@ -102,14 +101,5 @@
   <footer>&copy; 2026 Grei Project. SayScript Pro+ is a product of Grei Project. Unauthorized copying or redistribution is prohibited.</footer>
 </div>
 
-<script>
-  // Shows the newest published version number. If GitHub can't be reached, the number above stays.
-  try {
-    fetch('https://api.github.com/repos/greiproject/sayscriptproplus/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.tag_name) document.getElementById('ver').textContent = String(j.tag_name).replace(/^v/i, ''); })
-      .catch(function () {});
-  } catch (e) {}
-</script>
 </body>
 </html>
